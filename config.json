@@ -1,0 +1,148 @@
+{
+  "price_alert_max": 430,
+  "price_negotiable_max": 500,
+  "price_min": 150,
+  "tipuri": [
+    "2-camere",
+    "garsoniera",
+    "studio"
+  ],
+  "zone": [
+    "avantgarden",
+    "tractorul"
+  ],
+  "necesita_parcare": true,
+  "ai_activ": true,
+  "ai_scor_minim": 6,
+  "cuvinte_zona": {
+    "avantgarden": [
+      "avantgarden",
+      "avantgarde",
+      "avangard",
+      "avant garden",
+      "avant-garden",
+      "avantgarden3"
+    ],
+    "tractorul": [
+      "tractorul",
+      "coresi",
+      "kasper",
+      "maurer",
+      "casa nobel",
+      "qualis"
+    ]
+  },
+  "profil": {
+    "nume": "Bogdan",
+    "meserie": "programator, lucrez de acasă",
+    "detalii": "mă mut singur, fără animale, am mașină, ordonat și îmi place curățenia",
+    "oferta": "contract de minim 12 luni și 2 chirii garanție"
+  },
+  "surse": [
+    {
+      "nume": "storia",
+      "zona": "avantgarden",
+      "url": "https://www.storia.ro/ro/rezultate/inchiriere/apartament/brasov/brasov/bartolomeu-nord?description=avantgarden"
+    },
+    {
+      "nume": "storia",
+      "zona": "avantgarden",
+      "url": "https://www.storia.ro/ro/rezultate/inchiriere/apartament/brasov/brasov/bartolomeu-nord"
+    },
+    {
+      "nume": "storia",
+      "zona": "tractorul",
+      "url": "https://www.storia.ro/ro/rezultate/inchiriere/apartament/brasov/brasov/tractorul"
+    },
+    {
+      "nume": "olx",
+      "zona": "avantgarden",
+      "url": "https://www.olx.ro/imobiliare/apartamente-garsoniere-de-inchiriat/brasov/q-avantgarden/"
+    },
+    {
+      "nume": "olx",
+      "zona": "tractorul",
+      "url": "https://www.olx.ro/imobiliare/apartamente-garsoniere-de-inchiriat/brasov-judet/q-tractorul/"
+    },
+    {
+      "nume": "romimo",
+      "zona": "avantgarden",
+      "url": "https://www.romimo.ro/apartamente/inchiriere/brasov/brasov/?area=avantgarden"
+    },
+    {
+      "nume": "romimo",
+      "zona": "tractorul",
+      "url": "https://www.romimo.ro/apartamente/inchiriere/brasov/brasov/?area=tractorul"
+    },
+    {
+      "nume": "publi24",
+      "zona": "avantgarden",
+      "url": "https://www.publi24.ro/anunturi/imobiliare/de-inchiriat/apartamente/brasov/brasov/?q=avantgarden"
+    },
+    {
+      "nume": "publi24",
+      "zona": "tractorul",
+      "url": "https://www.publi24.ro/anunturi/imobiliare/de-inchiriat/apartamente/brasov/brasov/?q=tractorul"
+    },
+    {
+      "nume": "imobiliare",
+      "zona": "avantgarden",
+      "url": "https://www.imobiliare.ro/inchirieri-apartamente/judetul-brasov/brasov/avantgarden"
+    },
+    {
+      "nume": "imobiliare",
+      "zona": "tractorul",
+      "url": "https://www.imobiliare.ro/inchirieri-apartamente/judetul-brasov/brasov/tractorul"
+    },
+    {
+      "nume": "imoradar24",
+      "zona": "avantgarden",
+      "url": "https://www.imoradar24.ro/apartamente-de-inchiriat/judetul-brasov/brasov/avantgarden"
+    },
+    {
+      "nume": "imoradar24",
+      "zona": "tractorul",
+      "url": "https://www.imoradar24.ro/apartamente-de-inchiriat/judetul-brasov/brasov/tractorul"
+    },
+    {
+      "nume": "lajumate",
+      "zona": "avantgarden",
+      "url": "https://lajumate.ro/anunturi/imobiliare/apartamente-de-inchiriat/in/brasov/brasov?q=avantgarden"
+    },
+    {
+      "nume": "rentola",
+      "zona": "avantgarden",
+      "url": "https://rentola.ro/inchirieri/apartamente/brasov"
+    },
+    {
+      "nume": "blitz",
+      "zona": "tractorul",
+      "url": "https://www.blitz.ro/brasov/inchirieri-apartamente/tractorul"
+    },
+    {
+      "nume": "ascendent",
+      "zona": "avantgarden",
+      "url": "https://www.ascendent.ro/inchirieri-apartamente/brasov-1/avantgarden-6/1"
+    },
+    {
+      "nume": "ascendent",
+      "zona": "tractorul",
+      "url": "https://www.ascendent.ro/inchirieri-apartamente/brasov-1/tractorul-35/1"
+    },
+    {
+      "nume": "titania",
+      "zona": "tractorul",
+      "url": "https://www.titania.group/apartamente-de-inchiriat/brasov/tractorul/"
+    },
+    {
+      "nume": "estimob",
+      "zona": "avantgarden",
+      "url": "https://www.estimob.ro/apartamente-de-inchiriat-brasov-avantgarden"
+    },
+    {
+      "nume": "decent",
+      "zona": "tractorul",
+      "url": "https://www.decent.ro/"
+    }
+  ]
+}
