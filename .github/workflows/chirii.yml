@@ -1,27 +1,85 @@
 name: chirii
+
 on:
   schedule:
-    - cron: "0 5 * * *"
+    # Orele cron sunt în UTC. Trei porniri acoperă ora de iarnă (UTC+2) și de vară (UTC+3)
+    # plus întârzierile GitHub: scriptul rulează o singură dată pe zi, la prima pornire
+    # de după `ora_locala` din config.json (ora României), iar la celelalte iese în câteva secunde.
+    # Minutul 7 evită aglomerația de la fix, când GitHub întârzie cel mai des joburile.
+    - cron: "7 4 * * *"
+    - cron: "7 5 * * *"
+    - cron: "7 6 * * *"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test: afișează în log, nu trimite pe Telegram și nu salvează starea"
+        type: boolean
+        default: false
+      doar:
+        description: "Doar aceste surse (ex. storia,imoradar24); gol = toate"
+        type: string
+        default: ""
+      fara_ai:
+        description: "Fără AI (mesaje-șablon)"
+        type: boolean
+        default: false
+
 permissions:
   contents: write
+
+concurrency:
+  group: chirii
+  cancel-in-progress: false
+
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+
       - run: pip install -r requirements.txt
-      - run: python chirii.py
+
+      - name: Caută anunțuri
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      - run: |
-          git config user.name "bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add seen.json
-          git commit -m "update seen" || echo "nimic nou"
-          git push
+          IN_DRY_RUN: ${{ inputs.dry_run }}
+          IN_DOAR: ${{ inputs.doar }}
+          IN_FARA_AI: ${{ inputs.fara_ai }}
+        run: |
+          args=()
+          [ "$IN_DRY_RUN" = "true" ] && args+=(--dry-run)
+          [ "$IN_FARA_AI" = "true" ] && args+=(--fara-ai)
+          [ -n "$IN_DOAR" ] && args+=(--doar "$IN_DOAR")
+          python -m chirii "${args[@]}"
+
+      - name: Salvează starea în repo
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f state.json ] || exit 0
+          git add state.json
+          if git diff --cached --quiet; then echo "nimic nou"; exit 0; fi
+          git commit -m "stare $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: Pagini HTML pentru depanare (când un parser găsește 0 anunțuri)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-html
+          path: debug/
+          if-no-files-found: ignore
+          retention-days: 7
