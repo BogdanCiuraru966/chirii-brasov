@@ -41,6 +41,7 @@
   "ora_locala": 7,
   "fus_orar": "Europe/Bucharest",
   "rezumat_zilnic": true,
+  "mesaj_propus": false,
   "max_alerte_pe_rulare": 30,
   "retentie_zile": 90,
 

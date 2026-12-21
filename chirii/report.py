@@ -134,9 +134,10 @@ def format_alert(lst: Listing, ev: Evaluare, kind: str = "nou", pret_vechi: int 
     if lst.surse_duplicat:
         other = "; ".join(f"{d['site']} ({d.get('pret', '?')} EUR) {d['url']}" for d in lst.surse_duplicat)
         lines.append(esc("Apare și pe: " + other))
-    lines.append("")
-    lines.append(f"Mesaj propus ({'AI' if ev.mesaj_sursa == 'ai' else 'șablon'}), îl trimiți tu:")
-    lines.append(f"<pre>{esc(ev.mesaj)}</pre>")
+    if ev.mesaj:
+        lines.append("")
+        lines.append(f"Mesaj propus ({'AI' if ev.mesaj_sursa == 'ai' else 'șablon'}), îl trimiți tu:")
+        lines.append(f"<pre>{esc(ev.mesaj)}</pre>")
     return "\n".join(lines)
 
 

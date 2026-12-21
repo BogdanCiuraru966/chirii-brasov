@@ -82,6 +82,7 @@ class Config:
     ora_locala: int
     fus_orar: str
     rezumat_zilnic: bool
+    mesaj_propus: bool
     max_alerte: int
     retentie_zile: int
     scadere_min_eur: int
@@ -189,6 +190,7 @@ def from_dict(raw: dict[str, Any]) -> Config:
         ora_locala=int(raw.get("ora_locala", 7)),
         fus_orar=str(raw.get("fus_orar", "Europe/Bucharest")),
         rezumat_zilnic=bool(raw.get("rezumat_zilnic", True)),
+        mesaj_propus=bool(raw.get("mesaj_propus", False)),
         max_alerte=int(raw.get("max_alerte_pe_rulare", 20)),
         retentie_zile=int(raw.get("retentie_zile", 90)),
         scadere_min_eur=int(scad.get("min_eur", 10)),

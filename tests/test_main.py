@@ -99,7 +99,7 @@ def test_rulare_completa_scadere_pret_si_duplicate():
     assert "[OK] 420 EUR" in a_alert and "Avantgarden 3" in a_alert and "Proprietar, fără comision" in a_alert
     g_alert = next(m for m in alerts if "g1.html" in m)
     assert "340 EUR" in g_alert and "Apare și pe: storia (350 EUR)" in g_alert
-    assert "Bună ziua" in g_alert and "Mulțumesc, Bogdan" in g_alert
+    assert "Mesaj propus" not in g_alert and "Bună ziua" not in g_alert  # implicit fără mesaj
     assert stats.respinse == {"tip": 1, "pret": 1, "zona": 1, "parcare": 1}
     assert stats.trimise_ok == 2 and stats.duplicate == 1
     assert "Rezumat 21.12.2026" in summary and "Noi trimise: 2" in summary
@@ -129,7 +129,7 @@ def test_rulare_completa_scadere_pret_si_duplicate():
 
 def test_respins_pentru_pret_e_reevaluat_cand_scade():
     state = State()
-    cfg = make_cfg(surse=SURSE[:1], ai_activ=False)
+    cfg = make_cfg(surse=SURSE[:1], ai_activ=False, mesaj_propus=True)
     routes = pages(price_a=520)
     routes[OF + "a-ID1"] = storia_ad_html("Ap", "Avantgarden 3, loc de parcare.", 520)
     run(state, routes, date(2026, 12, 21), cfg)

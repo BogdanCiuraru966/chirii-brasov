@@ -7,7 +7,7 @@ Etape:
   4. detalii     – pagina anunțului, în limita bugetului per site, cu cache în state.json;
   5. filtre      – zonă, parcare, tip; scor pe reguli;
   6. deduplicare – între site-uri în aceeași rulare și față de ce am trimis deja;
-  7. AI + mesaj  – opțional; altfel mesaj-șablon;
+  7. AI          – opțional: notă și verificări; mesaj propus doar cu mesaj_propus=true;
   8. Telegram    – alertele, apoi rezumatul zilnic.
 """
 from __future__ import annotations
@@ -375,7 +375,7 @@ class Runner:
                 ai_probleme = res.probleme
                 if res.mesaj:
                     ev.mesaj, ev.mesaj_sursa = res.mesaj, "ai"
-            if not ev.mesaj:
+            if self.cfg.mesaj_propus and not ev.mesaj:
                 ev.mesaj = template_message(lst, self.cfg, ev.bonus_zona)
 
             if not self.tg.send(format_alert(lst, ev, c.kind, c.pret_vechi, ai_probleme, self.today)):

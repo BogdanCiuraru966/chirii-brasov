@@ -197,9 +197,18 @@ GOOD = ("Bună ziua, am văzut apartamentul de pe strada Lunii și aș vrea să-
         "Când ar fi posibilă o vizionare? Mulțumesc, Bogdan")
 
 
-def ai_client(responses):
-    cfg = make_cfg(ai_activ=True)
+def ai_client(responses, mesaj_propus=True):
+    cfg = make_cfg(ai_activ=True, mesaj_propus=mesaj_propus)
     return AiClient(cfg, "cheie", session=FakeSession({API: responses}), sleep=lambda s: None)
+
+
+def test_ai_fara_mesaj_propus_doar_evalueaza():
+    lst = Listing(url="https://x.ro/a", site="x", zona="avantgarden", pret=480)
+    client = ai_client([ai_reply(mesaj="orice")], mesaj_propus=False)
+    res = client.evaluate(lst)
+    assert res.scor == 8 and res.mesaj == "" and client.apeluri == 1
+    body = client.session.posts[0]["json"]
+    assert '"mesaj"' not in body["system"] and "Reguli pentru mesaj" not in body["messages"][0]["content"]
 
 
 def test_ai_mesaj_bun():

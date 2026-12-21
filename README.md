@@ -1,8 +1,9 @@
 # Chirii Brașov: alerte pe Telegram
 
 Caută zilnic apartamente de închiriat în Avantgarden (cu prioritate pentru Avantgarden 3)
-și Tractorul și îți trimite pe Telegram anunțurile potrivite, fiecare cu un mesaj propus
-pentru proprietar. **Mesajele nu se trimit automat nicăieri**: le copiezi și le trimiți tu.
+și Tractorul și îți trimite pe Telegram anunțurile potrivite. Scriptul nu scrie și nu
+trimite mesaje către proprietari; opțional (`"mesaj_propus": true`) poate atașa o ciornă
+în alertă, pe care o trimiți tu.
 
 ## Ce face, pe scurt
 
@@ -14,8 +15,7 @@ pentru proprietar. **Mesajele nu se trimit automat nicăieri**: le copiezi și l
 4. Detectează proprietar sau agenție și comisionul, din datele site-ului, apoi din text.
 5. Grupează același apartament postat pe mai multe site-uri și îl trimite o singură dată,
    cu toate linkurile.
-6. Opțional, cere AI-ului o notă și un mesaj natural. Mesajul e verificat automat; dacă nu
-   trece verificarea, folosește un șablon.
+6. Opțional, cere AI-ului o notă 1-10, o verificare a prețului și semnalele de alarmă.
 7. Trimite alertele, apoi un rezumat: câte anunțuri au fost analizate, câte sunt noi și ce
    surse au avut probleme.
 8. Ține minte prețul fiecărui anunț în `state.json` și te anunță când scade.
@@ -89,7 +89,8 @@ Etichete în Telegram:
 | `bonus_cuvinte` | puncte în plus pentru Avantgarden 3 (`avantgarden 3`, `ag3`…) |
 | `cuvinte_excludere` | respinge anunțurile cu „regim hotelier”, „cazare”, … |
 | `necesita_parcare` | respinge doar anunțurile care spun clar că nu au parcare; cele care nu pomenesc parcarea ajung la tine marcate „de întrebat” |
-| `profil` | numele, oferta și `prezentare`, folosite în mesaje |
+| `mesaj_propus` | `false` (implicit): alertele nu conțin mesaj pentru proprietar; `true`: adaugă o ciornă (AI sau șablon) |
+| `profil` | despre tine; folosit de AI la notare și, dacă `mesaj_propus` e `true`, în ciornă |
 | `ora_locala`, `fus_orar` | ora României după care rulează căutarea zilnică |
 | `scadere_pret` | o scădere contează de la `min_eur` și `min_procent` în sus |
 | `dedup` | toleranțele pentru „același apartament” |

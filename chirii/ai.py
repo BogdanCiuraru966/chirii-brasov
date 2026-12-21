@@ -58,10 +58,13 @@ def _reguli_contextuale(lst: Listing, cfg: Config) -> list[str]:
 
 def system_prompt(cfg: Config) -> str:
     p = cfg.profil
-    interzise = ", ".join(f"„{f}”" for f in FRAZE_INTERZISE[:18])
-    return f"""Îl ajuți pe {p.nume} să găsească o chirie în Brașov. Pentru fiecare anunț primit faci două lucruri:
-1. evaluezi cât de bine se potrivește cu ce caută;
-2. scrii mesajul pe care {p.nume} îl va trimite el, manual, proprietarului sau agentului.
+    task = (
+        "Pentru fiecare anunț primit faci două lucruri:\n1. evaluezi cât de bine se potrivește cu ce caută;\n"
+        f"2. scrii mesajul pe care {p.nume} îl va trimite el, manual, proprietarului sau agentului."
+        if cfg.mesaj_propus else
+        "Pentru fiecare anunț primit evaluezi cât de bine se potrivește cu ce caută. Nu scrii niciun mesaj."
+    )
+    base = f"""Îl ajuți pe {p.nume} să găsească o chirie în Brașov. {task}
 
 Despre {p.nume}: {p.meserie}; {p.detalii}. Poate oferi: {p.oferta}.
 Caută: preferabil 2 camere (lucrează de acasă și vrea birou separat), dar acceptă și garsonieră sau studio; parcare obligatorie; apartament curat, liniștit, luminos; zona Avantgarden (în special Avantgarden 3) sau Tractorul.
@@ -69,7 +72,14 @@ Caută: preferabil 2 camere (lucrează de acasă și vrea birou separat), dar ac
 Verifică prețul: dacă textul anunțului indică altă chirie lunară decât prețul primit (de ex. prețul e doar garanția, întreținerea sau e în lei), scrie asta în „probleme”.
 
 Cum notezi (1-10): potrivirea cu cerințele de mai sus, starea apartamentului, costurile totale (întreținere, utilități, comision) și semnalele de alarmă. Scade nota pentru: închiriere pe termen scurt sau în regim hotelier, restricții incompatibile (doar studenți/cupluri), lipsa parcării, semne de țeapă (cere bani înainte de vizionare, proprietar „plecat în străinătate”, preț mult sub piață fără explicație).
-
+"""
+    keys = ('"scor": 1-10, "motive": "1-2 propoziții", "camere": "garsoniera|studio|2-camere|3-camere|necunoscut", '
+            '"parcare": "da|nu|strada|nementionat", "vanzator": "proprietar|agentie|necunoscut", '
+            '"comision": "0|da|necunoscut", "probleme": "semnale de alarmă sau șir gol"')
+    if not cfg.mesaj_propus:
+        return base + "\nRăspunzi DOAR cu un obiect JSON valid, fără text în jur, cu cheile:\n{" + keys + "}"
+    interzise = ", ".join(f"„{f}”" for f in FRAZE_INTERZISE[:18])
+    return base + f"""
 Cum scrii mesajul:
 - 3-5 propoziții scurte, în română cu diacritice, cum scrie un om de pe telefon unui necunoscut: politicos, direct, fără să se laude.
 - Începe cu „Bună ziua,” și încheie cu „Mulțumesc, {p.nume}”.
@@ -83,11 +93,12 @@ Exemple de ton (nu le copia, doar tonul):
 „Bună ziua, mă interesează apartamentul de la etajul 2 din Avantgarden. Sunt singur, fără animale, și aș sta cel puțin un an, cu două chirii garanție. Ați accepta {cfg.price_alert_max} de euro pe lună în condițiile astea? Dacă se poate, aș veni să-l văd săptămâna asta. Mulțumesc, {p.nume}”
 
 Răspunzi DOAR cu un obiect JSON valid, fără text în jur, cu cheile:
-{{"scor": 1-10, "motive": "1-2 propoziții", "camere": "garsoniera|studio|2-camere|3-camere|necunoscut", "parcare": "da|nu|strada|nementionat", "vanzator": "proprietar|agentie|necunoscut", "comision": "0|da|necunoscut", "probleme": "semnale de alarmă sau șir gol", "mesaj": "mesajul propus"}}"""
+{{{keys}, "mesaj": "mesajul propus"}}"""
 
 
 def user_prompt(lst: Listing, cfg: Config) -> str:
     reguli = "\n".join(f"- {r}" for r in _reguli_contextuale(lst, cfg))
+    bloc_reguli = f"\nReguli pentru mesajul acestui anunț:\n{reguli}\n" if cfg.mesaj_propus else ""
     sup = f"{lst.suprafata:g} mp" if lst.suprafata else "necunoscută"
     etaj = "parter" if lst.etaj == 0 else (str(lst.etaj) if lst.etaj is not None else "necunoscut")
     text = (lst.descriere or lst.text)[:3500]
@@ -96,10 +107,7 @@ def user_prompt(lst: Listing, cfg: Config) -> str:
 Titlu: {lst.titlu}
 Preț: {lst.pret} EUR/lună ({pret_info}) | Zonă căutată: {lst.zona} | Camere: {lst.camere} | Suprafață: {sup} | Etaj: {etaj}
 Detectat automat (poate greși, corectează din text): vânzător={lst.vanzator} (încredere {lst.vanzator_incredere}), comision={lst.comision}, parcare={lst.parcare}
-
-Reguli pentru mesajul acestui anunț:
-{reguli}
-
+{bloc_reguli}
 Textul anunțului:
 \"\"\"
 {text}
@@ -153,6 +161,9 @@ class AiClient:
             raw = self._call(system, messages)
             data = _extract_json(raw)
             res = self._to_result(data)
+            if not self.cfg.mesaj_propus:
+                res.mesaj = ""
+                return res
             res.mesaj = strip_emoji(res.mesaj)
             problems = validate(res.mesaj, lst, self.cfg)
             if problems:
