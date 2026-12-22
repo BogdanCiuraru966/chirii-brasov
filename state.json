@@ -221,11 +221,11 @@
     ],
     [
      "2026-12-22",
-     400
+     430
     ]
    ],
    "motiv": "zona",
-   "pret": 400,
+   "pret": 430,
    "pret_notificat": 430,
    "pret_respins": 400,
    "prima_data": "2026-12-21",
@@ -337,6 +337,23 @@
    "url": "https://rentola.ro/listings/apartament-cu-doua-camere-in-centrul-civic-brasov-p5b5657",
    "zona": "avantgarden"
   },
+  "https://rentola.ro/listings/apartament-de-inchiriat-centrul-civic-brasov-pc2f8ce": {
+   "istoric_pret": [
+    [
+     "2026-12-22",
+     580
+    ]
+   ],
+   "motiv": "pret",
+   "pret": 580,
+   "pret_respins": 580,
+   "prima_data": "2026-12-22",
+   "site": "rentola",
+   "status": "respins",
+   "ultima_data": "2026-12-22",
+   "url": "https://rentola.ro/listings/apartament-de-inchiriat-centrul-civic-brasov-pc2f8ce",
+   "zona": "avantgarden"
+  },
   "https://rentola.ro/listings/apartament-doua-camere-bucataria-mobilata-si-utilata-avantgarden-bartolomeu-brasov-pe51e9c": {
    "detalii": {
     "camere": "2-camere",
@@ -397,6 +414,34 @@
    "status": "respins",
    "ultima_data": "2026-12-22",
    "url": "https://rentola.ro/listings/apartament-modern-3-camere-de-inchiriat-zona-afi-brasov-pa594f5",
+   "zona": "avantgarden"
+  },
+  "https://rentola.ro/listings/camera-cosmetica-cabinet-studio-p5cfe3b": {
+   "detalii": {
+    "camere": "garsoniera",
+    "comision": "necunoscut",
+    "descriere": "Sunt Silvia de la Decent Real Estate si va propun spre inchiriere o camera situata intr-o cladire de pe Str. Avram Iancu, demisol inalt! \nCamera are o suprafata utila de 24 mp, si este pretabila pentru activitati de cosmetica, cabinet de psihologie, logopedie..etc, studio pilates, diveerse ateliere! \nPret chirie lunara: 1000 ron \nIn cladire sunt alte spatii comerciale cu diverse activitati! \nDetalii, la  tel !",
+    "etaj": -1,
+    "parcare": "nementionat",
+    "publicat": "2026-12-22",
+    "suprafata": 24.0,
+    "vanzator": "necunoscut",
+    "vanzator_incredere": "mica"
+   },
+   "istoric_pret": [
+    [
+     "2026-12-22",
+     200
+    ]
+   ],
+   "motiv": "zona",
+   "pret": 200,
+   "pret_respins": 200,
+   "prima_data": "2026-12-22",
+   "site": "rentola",
+   "status": "respins",
+   "ultima_data": "2026-12-22",
+   "url": "https://rentola.ro/listings/camera-cosmetica-cabinet-studio-p5cfe3b",
    "zona": "avantgarden"
   },
   "https://rentola.ro/listings/garsoniera-cocheta-in-culori-vibrante-calea-bucuresti-brasov-p4d0470": {
@@ -2385,6 +2430,24 @@
    "url": "https://www.ascendent.ro/inchirieri-apartamente/brasov-1/tractorul-35/apartament-3-camere-de-inchiriat-tractorul-brasov-73536.html",
    "zona": "tractorul"
   },
+  "https://www.ascendent.ro/inchirieri-apartamente/brasov-1/tractorul-35/apartament-3-camere-de-inchiriat-tractorul-brasov-74020.html": {
+   "istoric_pret": [
+    [
+     "2026-12-22",
+     1000
+    ]
+   ],
+   "motiv": "pret",
+   "pret": 1000,
+   "pret_respins": 1000,
+   "prima_data": "2026-12-22",
+   "site": "ascendent",
+   "status": "respins",
+   "titlu": "Prima inchiriere! 3camere, decomandate, balcon 10mp, 2 bai, 2 parcari subterane, mobilat nou, Dynamic Residence, Tractorul, Brasov",
+   "ultima_data": "2026-12-22",
+   "url": "https://www.ascendent.ro/inchirieri-apartamente/brasov-1/tractorul-35/apartament-3-camere-de-inchiriat-tractorul-brasov-74020.html",
+   "zona": "tractorul"
+  },
   "https://www.ascendent.ro/inchirieri-apartamente/brasov-1/tractorul-35/apartament-4-camere-de-inchiriat-tractorul-brasov-73023.html": {
    "istoric_pret": [
     [
@@ -4000,6 +4063,24 @@
    "url": "https://www.romimo.ro/anunturi/imobiliare/de-inchiriat/apartamente/apartamente-2-camere/anunt/apartament-2-camere-avantgarden-tractoru-coresi-parcare-boxa/gi54d510ff0f7hh51i2d4f98129208d6.html",
    "zona": "tractorul"
   },
+  "https://www.romimo.ro/anunturi/imobiliare/de-inchiriat/apartamente/apartamente-2-camere/anunt/apartament-2-camere-boxa-topcity-coresi-short-long-term-pet-friendly/4gh9i5h99d3d7ge22234dge21f781i9h.html": {
+   "istoric_pret": [
+    [
+     "2026-12-22",
+     550
+    ]
+   ],
+   "motiv": "pret",
+   "pret": 550,
+   "pret_respins": 550,
+   "prima_data": "2026-12-22",
+   "site": "romimo",
+   "status": "respins",
+   "titlu": "Apartament 2 camere+boxa, TopCity Coresi, short long term, pet friendly",
+   "ultima_data": "2026-12-22",
+   "url": "https://www.romimo.ro/anunturi/imobiliare/de-inchiriat/apartamente/apartamente-2-camere/anunt/apartament-2-camere-boxa-topcity-coresi-short-long-term-pet-friendly/4gh9i5h99d3d7ge22234dge21f781i9h.html",
+   "zona": "tractorul"
+  },
   "https://www.romimo.ro/anunturi/imobiliare/de-inchiriat/apartamente/apartamente-2-camere/anunt/apartament-2-camere-decomandat-etaj-intermediar-boxa-parcare-avantgarden-bartolomeu/gd1i0i0diii07872df3849i05790i094.html": {
    "amprenta": {
     "camere": "2-camere",
@@ -4358,18 +4439,69 @@
    "zona": "tractorul"
   },
   "https://www.romimo.ro/anunturi/imobiliare/de-inchiriat/apartamente/apartamente-2-camere/anunt/apartament-cu-2-camere-de-inchiriat-in-zona-tractorul/646311e603eh7e2i2f007419884i804h.html": {
+   "amprenta": {
+    "camere": "2-camere",
+    "etaj": 3,
+    "pret": 460,
+    "suprafata": 53.0,
+    "tokens": [
+     "acces",
+     "acest",
+     "bine",
+     "brasovului",
+     "centrala",
+     "centre",
+     "comerciale",
+     "complet",
+     "conectata",
+     "cupluri",
+     "foarte",
+     "ideal",
+     "mobilat",
+     "ntr",
+     "ofera",
+     "parcuri",
+     "profesionisti",
+     "public",
+     "rapid",
+     "restaurante",
+     "sau",
+     "scoli",
+     "situat",
+     "studenti",
+     "supermarketuri",
+     "tineri",
+     "tractorul",
+     "transportul",
+     "utilat"
+    ],
+    "zona": "tractorul"
+   },
+   "detalii": {
+    "camere": "2-camere",
+    "comision": "necunoscut",
+    "descriere": "Acest apartament cu 2 camere, situat &#238;ntr-o zonă centrală și foarte bine conectată a Brașovului, este ideal pentru tineri profesioniști, cupluri sau studenți. Zona oferă acces rapid la transportul public, centre comerciale, supermarketuri, restaurante, parcuri și școli. Apartamentul de 53 mp , etajul 3 este complet mobilat și utilat",
+    "etaj": 3,
+    "parcare": "nementionat",
+    "publicat": null,
+    "suprafata": 53.0,
+    "vanzator": "necunoscut",
+    "vanzator_incredere": "mica"
+   },
    "istoric_pret": [
     [
      "2026-12-21",
      460
     ]
    ],
-   "motiv": "limita",
    "pret": 460,
+   "pret_notificat": 460,
    "prima_data": "2026-12-21",
+   "scor": 61,
    "site": "romimo",
-   "status": "in_asteptare",
+   "status": "trimis",
    "titlu": "Apartament cu 2 camere de inchiriat in zona Tractorul",
+   "trimis_la": "2026-12-22",
    "ultima_data": "2026-12-22",
    "url": "https://www.romimo.ro/anunturi/imobiliare/de-inchiriat/apartamente/apartamente-2-camere/anunt/apartament-cu-2-camere-de-inchiriat-in-zona-tractorul/646311e603eh7e2i2f007419884i804h.html",
    "zona": "tractorul"
@@ -6329,19 +6461,76 @@
    "zona": "avantgarden"
   },
   "https://www.storia.ro/ro/oferta/2-camere-decomandat-coresi-parcare-IDJviN": {
+   "amprenta": {
+    "camere": "2-camere",
+    "etaj": 6,
+    "pret": 500,
+    "suprafata": 60.0,
+    "tokens": [
+     "afla",
+     "amplasata",
+     "balcon",
+     "beneficii",
+     "blocului",
+     "centrala",
+     "coresi",
+     "cuptor",
+     "distanta",
+     "doi",
+     "dotari",
+     "electric",
+     "frigider",
+     "hota",
+     "iar",
+     "langa",
+     "loc",
+     "locuinta",
+     "magazinul",
+     "maurer",
+     "micro",
+     "minute",
+     "montana",
+     "oferim",
+     "parcare",
+     "parterul",
+     "pasi",
+     "penny",
+     "plita",
+     "priveliste",
+     "proprie",
+     "residence",
+     "spre",
+     "suprafata",
+     "utila"
+    ],
+    "zona": "tractorul"
+   },
+   "detalii": {
+    "camere": "2-camere",
+    "comision": "da",
+    "descriere": "Oferim spre închiriere un apartament cu 2 camere, decomandat, în Maurer Residence, lângă Coresi, cu priveliște montană. La parterul blocului se află magazinul La Doi Pași, iar Penny este la 2 minute distanță. Locuința este amplasată la etajul 6 din 9, are o suprafață utilă de 60 mp, balcon, centrală proprie și loc de parcare. Dotări și beneficii: Plită Cuptor electric Hotă Frigider Cuptor cu microunde Aer Condiționat Mașină de spălat rufe Centrală proprie Baie cu cadă Loc de parcare Priveliște montană Compartimentare: Antreu Living Dormitor Bucătărie Baie Balcon Condiții de închiriere: Chirie: 500 eur/lună Garanție echivalentă cu o lună de chirie Comision standard agenție Contact: Alexandru Ghelbet - 0745 592 748 HELBET ESTATE",
+    "etaj": 6,
+    "parcare": "da",
+    "publicat": "2026-12-14",
+    "suprafata": 60.0,
+    "vanzator": "agentie",
+    "vanzator_incredere": "mare"
+   },
    "istoric_pret": [
     [
      "2026-12-21",
      500
     ]
    ],
-   "motiv": "limita",
    "pret": 500,
+   "pret_notificat": 500,
    "prima_data": "2026-12-21",
    "publicat": "2026-12-14",
+   "scor": 65,
    "site": "storia",
-   "status": "in_asteptare",
+   "status": "trimis",
    "titlu": "2 CAMERE / DECOMANDAT/ CORESI / PARCARE",
+   "trimis_la": "2026-12-22",
    "ultima_data": "2026-12-22",
    "url": "https://www.storia.ro/ro/oferta/2-camere-decomandat-coresi-parcare-IDJviN",
    "zona": "tractorul"
@@ -7011,19 +7200,69 @@
    "zona": "avantgarden"
   },
   "https://www.storia.ro/ro/oferta/apartament-2-camere-de-nchiriat-top-city-coresi-IDJxFN": {
+   "amprenta": {
+    "camere": "2-camere",
+    "etaj": 4,
+    "pret": 500,
+    "suprafata": 54.0,
+    "tokens": [
+     "amplasat",
+     "apreciate",
+     "bine",
+     "cartierul",
+     "cele",
+     "city",
+     "coresi",
+     "dinamice",
+     "dintre",
+     "dispune",
+     "dotat",
+     "doua",
+     "foarte",
+     "imobil",
+     "intretinut",
+     "lifturi",
+     "mai",
+     "modern",
+     "propunem",
+     "rezidential",
+     "rezidentiale",
+     "situat",
+     "spre",
+     "suprafata",
+     "top",
+     "una",
+     "unui",
+     "zone"
+    ],
+    "zona": "tractorul"
+   },
+   "detalii": {
+    "camere": "2-camere",
+    "comision": "necunoscut",
+    "descriere": "Apartament 2 Camere de Închiriat | Top City – Coresi | 54 MP | Etaj 4 Vă propunem spre închiriere un apartament cu 2 camere, situat în cartierul rezidențial Top City, în zona Coresi, una dintre cele mai apreciate și dinamice zone rezidențiale din Brașov. Apartamentul dispune de o suprafață de 54 mp și este amplasat la etajul 4 al unui imobil modern, foarte bine întreținut, dotat cu două lifturi, oferind confort și acces facil. Localizare și facilități: Unul dintre principalele avantaje ale proprietății este poziționarea într-o zonă cu acces rapid la numeroase puncte de interes: Coresi Shopping Resort; Locuri de joacă pentru copii; Supermarketuri și magazine; Restaurante și cafenele; Farmacii; Diverse servicii și facilități de proximitate. loc de parcare privat Zona oferă toate facilitățile necesare unui stil de viață confortabil, fiind potrivită atât pentru un cuplu, cât și pentru o persoană care își dorește acces rapid la punctele de interes ale orașului. Condiții de închiriere: Preț chirie: 500 €/lună ; Garanție: echivalentul unei luni de chirie; La semnarea contractului se achită chiria pentru luna în curs și garanția; Contract de închiriere; Nu se acceptă animale de companie; Comision agenție: 50% din valoarea unei chirii lunare . Pentru informații suplimentare și programarea unei vizionări, vă stăm la dispoziție! Profesionalism, transparență și servicii imobiliare de încredere.",
+    "etaj": 4,
+    "parcare": "da",
+    "publicat": "2026-12-16",
+    "suprafata": 54.0,
+    "vanzator": "agentie",
+    "vanzator_incredere": "mare"
+   },
    "istoric_pret": [
     [
      "2026-12-21",
      500
     ]
    ],
-   "motiv": "limita",
    "pret": 500,
+   "pret_notificat": 500,
    "prima_data": "2026-12-21",
    "publicat": "2026-12-16",
+   "scor": 65,
    "site": "storia",
-   "status": "in_asteptare",
+   "status": "trimis",
    "titlu": "Apartament 2 Camere de Închiriat | Top City – Coresi",
+   "trimis_la": "2026-12-22",
    "ultima_data": "2026-12-22",
    "url": "https://www.storia.ro/ro/oferta/apartament-2-camere-de-nchiriat-top-city-coresi-IDJxFN",
    "zona": "tractorul"
@@ -7065,19 +7304,77 @@
    "zona": "avantgarden"
   },
   "https://www.storia.ro/ro/oferta/apartament-2-camere-decomandate-58-mp-balcon-dressing-boxa-tracto-IDJvtJ": {
+   "amprenta": {
+    "camere": "2-camere",
+    "etaj": 0,
+    "pret": 480,
+    "suprafata": 58.0,
+    "tokens": [
+     "acces",
+     "ascendent",
+     "balcon",
+     "beneficiaza",
+     "box",
+     "boxa",
+     "catre",
+     "chirias",
+     "chirii",
+     "comision",
+     "contravaloarea",
+     "coresi",
+     "data",
+     "decomandate",
+     "dressing",
+     "facil",
+     "imobiliare",
+     "inchiriaza",
+     "interes",
+     "intr",
+     "locatie",
+     "lunare",
+     "mall",
+     "mobilat",
+     "parter",
+     "principalele",
+     "propune",
+     "puncte",
+     "singura",
+     "situat",
+     "spre",
+     "suprafata",
+     "tracto",
+     "tva",
+     "unei",
+     "utilat"
+    ],
+    "zona": "tractorul"
+   },
+   "detalii": {
+    "camere": "2-camere",
+    "comision": "necunoscut",
+    "descriere": "Comision chirias: 50% + TVA, din contravaloarea unei chirii lunare, o singura data ASCENDENT IMOBILIARE Va propune spre inchiriere un apartament cu 2 camere decomandate, situat in zona Coresi Mall, intr-o locatie cu acces facil catre principalele puncte de interes. Cu o suprafata de 58 mp, apartamentul este situat la parter, se inchiriaza mobilat si utilat si beneficiaza de balcon, dressing si boxa de depozitare la subsol. Consilier dedicat acestei oferte : doamna Ciudin Andreea 0731323910 Detalii, fotografii suplimentare si alte oferte similare exclusive: .ascendentimobiliare.ro",
+    "etaj": 0,
+    "parcare": "nementionat",
+    "publicat": "2026-12-14",
+    "suprafata": 58.0,
+    "vanzator": "agentie",
+    "vanzator_incredere": "mare"
+   },
    "istoric_pret": [
     [
      "2026-12-21",
      480
     ]
    ],
-   "motiv": "limita",
    "pret": 480,
+   "pret_notificat": 480,
    "prima_data": "2026-12-21",
    "publicat": "2026-12-14",
+   "scor": 53,
    "site": "storia",
-   "status": "in_asteptare",
+   "status": "trimis",
    "titlu": "Apartament 2 camere decomandate, 58 mp, balcon, dressing, boxa, Tracto",
+   "trimis_la": "2026-12-22",
    "ultima_data": "2026-12-22",
    "url": "https://www.storia.ro/ro/oferta/apartament-2-camere-decomandate-58-mp-balcon-dressing-boxa-tracto-IDJvtJ",
    "zona": "tractorul"
@@ -7270,6 +7567,68 @@
    "zona": "avantgarden"
   },
   "https://www.storia.ro/ro/oferta/apartament-2-camere-pet-friendly-parcare-boxa-contract-anaf-IDCp6X": {
+   "amprenta": {
+    "camere": "2-camere",
+    "etaj": null,
+    "pret": 480,
+    "suprafata": 48.0,
+    "tokens": [
+     "acest",
+     "anaf",
+     "apropiere",
+     "asezate",
+     "autobuz",
+     "avantgarden",
+     "bartolomeu",
+     "beneficiezi",
+     "boxa",
+     "carrefour",
+     "cartier",
+     "chiar",
+     "comerciale",
+     "complex",
+     "complexul",
+     "complexuri",
+     "comunitate",
+     "contract",
+     "culoare",
+     "deschisi",
+     "friendly",
+     "graurului",
+     "imediata",
+     "imobile",
+     "inseamna",
+     "intr",
+     "langa",
+     "lungul",
+     "mall",
+     "modern",
+     "oameni",
+     "parc",
+     "parcare",
+     "pet",
+     "pline",
+     "rezidential",
+     "simetric",
+     "situat",
+     "statia",
+     "strada",
+     "strazilor",
+     "viata"
+    ],
+    "zona": "avantgarden"
+   },
+   "detalii": {
+    "camere": "2-camere",
+    "comision": "da",
+    "descriere": "Apartamentul este situat in complexul rezidential Avantgarden 2, zona Bartolomeu. Intr-un bloc modern, pe strada Graurului nr 2, langa parc si statia de autobuz. In acest cartier, imobile pline de culoare și simetric așezate de-a lungul străzilor din complex, înseamnă viață, comunitate si oameni deschiși. Beneficiezi de complexuri comerciale chiar in imediata apropiere: Mall La Strada, Carrefour, Penny, Lidl, farmacii si banci. În incinta cartierului ai acces facil către o arie largă de servicii: medic de familie, cabinet stomatologic, salon de coafură, agenție de turism sau cabinet psihologic, mijloace de transport in comun. Locurile de joaca, parcurile, zonele de recreere si spatiile verzi reprezinta 60% din suprafata complexului. Proprietatea se inchiriaza complet mobilata si utilata conform pozelor si video aferente anuntului. Mobilierul si finisajele imobilului creeaza un mediu aerist si placut. Imobilul este ca comlet echipat cu lenjerii, tacamuri, vesela si tot ce este necesar pentru ca noii chiriasi sa se simta ca acasa. Structura este impartita dupa cum urmeaza: -baie -sufragerie -dormitor -dressing room -bucatarie DOTARILE PROPRIETATII: -bloc cu lift -masina de spalat rufe; -aragaz; -cuptor; -frgider -televizor; -complet mobilat; -complet utilat; -1 loc de parcare -1boxa -masina spalat vase ASPECTE IMPORTANTE: Pret: 480 euro/luna Se accepta persoane de alte nationalitati si 1 pisica 1 garantie Contract inregistrat la anaf Comision standard.",
+    "etaj": null,
+    "parcare": "da",
+    "publicat": "2025-01-09",
+    "suprafata": 48.0,
+    "vanzator": "agentie",
+    "vanzator_incredere": "mare"
+   },
    "istoric_pret": [
     [
      "2026-12-21",
@@ -7280,13 +7639,15 @@
      480
     ]
    ],
-   "motiv": "limita",
    "pret": 480,
+   "pret_notificat": 480,
    "prima_data": "2026-12-21",
    "publicat": "2025-01-09",
+   "scor": 68,
    "site": "storia",
-   "status": "in_asteptare",
+   "status": "trimis",
    "titlu": "Apartament 2 camere PET FRIENDLY,  parcare, boxa, contract ANAF",
+   "trimis_la": "2026-12-22",
    "ultima_data": "2026-12-22",
    "url": "https://www.storia.ro/ro/oferta/apartament-2-camere-pet-friendly-parcare-boxa-contract-anaf-IDCp6X",
    "zona": "avantgarden"
@@ -7453,14 +7814,20 @@
     [
      "2026-12-21",
      475
+    ],
+    [
+     "2026-12-22",
+     450
     ]
    ],
-   "pret": 475,
+   "motiv": "tip",
+   "pret": 450,
    "pret_notificat": 475,
+   "pret_respins": 450,
    "prima_data": "2026-12-21",
    "publicat": "2026-12-16",
    "site": "storia",
-   "status": "vechi",
+   "status": "respins",
    "titlu": "APARTAMENT| 3 CAMERE DECOMANDAT | 65 MP | 2 BĂI | TRACTORUL",
    "ultima_data": "2026-12-22",
    "url": "https://www.storia.ro/ro/oferta/apartament-3-camere-decomandat-65-mp-2-bi-tractorul-IDJxSd",
@@ -7701,19 +8068,64 @@
    "zona": "tractorul"
   },
   "https://www.storia.ro/ro/oferta/apartament-cu-2-camere-de-inchiriat-zona-coresi-IDJsYz": {
+   "amprenta": {
+    "camere": "2-camere",
+    "etaj": 1,
+    "pret": 470,
+    "suprafata": 65.0,
+    "tokens": [
+     "65mp",
+     "accepta",
+     "afisat",
+     "alte",
+     "animalele",
+     "apartamnetul",
+     "avand",
+     "chiria",
+     "companie",
+     "contactati",
+     "coresi",
+     "costuri",
+     "detalii",
+     "lunare",
+     "mai",
+     "multe",
+     "numarul",
+     "oferim",
+     "rugam",
+     "situeaza",
+     "spre",
+     "suprafata",
+     "telefon"
+    ],
+    "zona": "tractorul"
+   },
+   "detalii": {
+    "camere": "2-camere",
+    "comision": "necunoscut",
+    "descriere": "Oferim spre inchiriere apartamentul de 2 camere din zona Coresi. Apartamnetul este decomandat, avand o suprafata de 65mp si se situeaza la etajul 1. Se accepta animalele de companie. Va rugam sa ne contactati la numarul de telefon afisat pentru mai multe detalii!\nAlte costuri lunare (nu chiria): 470 €",
+    "etaj": 1,
+    "parcare": "nementionat",
+    "publicat": "2026-12-08",
+    "suprafata": 65.0,
+    "vanzator": "agentie",
+    "vanzator_incredere": "mare"
+   },
    "istoric_pret": [
     [
      "2026-12-21",
      470
     ]
    ],
-   "motiv": "limita",
    "pret": 470,
+   "pret_notificat": 470,
    "prima_data": "2026-12-21",
    "publicat": "2026-12-08",
+   "scor": 54,
    "site": "storia",
-   "status": "in_asteptare",
+   "status": "trimis",
    "titlu": "Apartament cu 2 camere de inchiriat zona Coresi",
+   "trimis_la": "2026-12-22",
    "ultima_data": "2026-12-22",
    "url": "https://www.storia.ro/ro/oferta/apartament-cu-2-camere-de-inchiriat-zona-coresi-IDJsYz",
    "zona": "tractorul"
@@ -10498,36 +10910,60 @@
    "zona": "tractorul"
   },
   "https://www.storia.ro/ro/oferta/inchiriere-studio-modern-mobilat-si-utilat-zona-coresi-kasper-IDJvzy": {
+   "detalii": {
+    "camere": "2-camere",
+    "comision": "0",
+    "descriere": "Compania imobiliară Keller Williams Brașov, prin intermediul consultantului imobiliar Sergiu Comănelea, vă propune spre închiriere in sistem de REPREZENTARE EXCLUSIVA si COMISION 0% la închiriere, un apartament cu 2 camere, situat în Ansamblul Rezidențial Kasper Coresi, situat pe strada Zaharia Stancu. Acest studio se întinde pe o suprafață utilă de 46 mp, la care se adaugă un balcon de 4 mp, fiind amplasat la etajul 1 al unui bloc cu 8 etaje, construit în anul 2017. Cu un design modern și atenție la detalii, acesta este compus dintr-un living, bucătărie, un dormitor, un hol și o baie. Proprietatea este oferită spre închiriere complet mobilată și utilată, conform imaginilor prezentate, fiind pregătită să vă ofere tot confortul necesar pentru a vă simți ca acasă. Proprietatea dispune de centrală proprie, asigurând confort termic pe tot parcursul anului. Beneficiind de un loc de parcare, vă asigurăm că veți avea mereu locul potrivit pentru mașina dumneavoastră. De asemenea, dispune de o boxă de depozitare, ideală pentru organizarea obiectelor personale. Zona Tractorul este recunoscută pentru accesul facil la toate serviciile necesare și pentru conexiunile excelente de transport în comun. Restaurantele, magazinele, școlile și parcurile se află la doar un pas, transformând această proprietate într-o locație de top pentru un trai confortabil și elegant. Proprietatea se oferă spre închiriere pe termen lung, excluzând activitățile de regim hotelier, pentru a vă oferi un cămin stabil și primitor. Pentru a vă asigura că sunteți protejați în acest proces, proprietarul solicită o lună de chirie ca garanție. Și, cel mai important, comisionul pentru intermediere este de 0%! Menționăm că această proprietate nu este disponibilă pentru animale de companie. Pentru orice întrebări sau pentru a programa o vizionare, nu ezitați să ne contactați. Echipa noastră este aici pentru a vă furniza informațiile necesare și pentru a vă ajuta pe tot parcursul procesului de închiriere. Vă invităm să descoperiți acest apartament și să vă imaginați viața confortabilă pe care o puteți trăi aici.",
+    "etaj": 1,
+    "parcare": "da",
+    "publicat": "2026-12-14",
+    "suprafata": 46.0,
+    "vanzator": "agentie",
+    "vanzator_incredere": "mare"
+   },
    "istoric_pret": [
     [
      "2026-12-21",
      480
     ]
    ],
-   "motiv": "limita",
+   "motiv": "excludere",
    "pret": 480,
+   "pret_respins": 480,
    "prima_data": "2026-12-21",
    "publicat": "2026-12-14",
    "site": "storia",
-   "status": "in_asteptare",
+   "status": "respins",
    "titlu": "Inchiriere studio modern, mobilat si utilat – zona Coresi Kasper",
    "ultima_data": "2026-12-22",
    "url": "https://www.storia.ro/ro/oferta/inchiriere-studio-modern-mobilat-si-utilat-zona-coresi-kasper-IDJvzy",
    "zona": "tractorul"
   },
   "https://www.storia.ro/ro/oferta/inchiriere-studio-modern-si-complet-mobilat-in-zona-tractorul-IDJww9": {
+   "detalii": {
+    "camere": "2-camere",
+    "comision": "0",
+    "descriere": "Compania imobiliară Keller Williams Brașov, prin intermediul consultantului imobiliar Sergiu Comănelea, vă propune spre închiriere in sistem de REPREZENTARE EXCLUSIVA si COMISION 0% la inchiriere, un studio amplasat in Ansamblul Rezidential Avantgarden Coresi, situat pe str. Camil Petrescu nr.7A, in zona Tractorul. Acest studio decomandat se întinde pe o suprafață utilă de 46 mp, la care se adaugă un balcon de 4,4 mp, fiind amplasat la etajul 2 al unui bloc cu 8 etaje, construit în anul 2020. Cu un design modern și atenție la detalii, acesta este compus dintr-un living + bucătărie open space, un dormitor, un hol, o debara și o baie. Proprietatea este oferită spre închiriere complet mobilată și utilată, conform imaginilor prezentate, fiind pregătită să vă ofere tot confortul necesar pentru a vă simți ca acasă. Proprietatea dispune de centrală proprie, asigurând confort termic pe tot parcursul anului. Beneficiind de un loc de parcare, vă asigurăm că veți avea mereu locul potrivit pentru mașina dumneavoastră. Zona Tractorul este recunoscută pentru accesul facil la toate serviciile necesare și pentru conexiunile excelente de transport în comun. Restaurantele, magazinele, școlile și parcurile se află la doar un pas, transformând această proprietate într-o locație de top pentru un trai confortabil și elegant. Proprietatea se oferă spre închiriere pe termen lung, excluzând activitățile de regim hotelier, pentru a vă oferi un cămin stabil și primitor. Pentru a vă asigura că sunteți protejați în acest proces, proprietarul solicită o lună de chirie ca garanție. Și, cel mai important, comisionul pentru intermediere este de 0%! Menționăm că această proprietate nu este disponibilă pentru animale de companie. Imobilul este disponibil incepand cu data de 1 Februarie. Pentru orice întrebări sau pentru a programa o vizionare, nu ezitați să ne contactați. Echipa noastră este aici pentru a vă furniza informațiile necesare și pentru a vă ajuta pe tot parcursul procesului de închiriere. Vă invităm să descoperiți acest apartament și să vă imaginați viața confortabilă pe care o puteți trăi aici.",
+    "etaj": 2,
+    "parcare": "da",
+    "publicat": "2026-12-11",
+    "suprafata": 46.0,
+    "vanzator": "agentie",
+    "vanzator_incredere": "mare"
+   },
    "istoric_pret": [
     [
      "2026-12-21",
      480
     ]
    ],
-   "motiv": "limita",
+   "motiv": "excludere",
    "pret": 480,
+   "pret_respins": 480,
    "prima_data": "2026-12-21",
    "publicat": "2026-12-11",
    "site": "storia",
-   "status": "in_asteptare",
+   "status": "respins",
    "titlu": "Inchiriere studio modern si complet mobilat, in zona Tractorul",
    "ultima_data": "2026-12-22",
    "url": "https://www.storia.ro/ro/oferta/inchiriere-studio-modern-si-complet-mobilat-in-zona-tractorul-IDJww9",
@@ -10920,11 +11356,22 @@
    "zona": "tractorul"
   },
   "https://www.storia.ro/ro/oferta/studio-47-mp-mobilat-renovat-etaj-1-balcon-2-locuri-de-parcare-t-IDJn7v": {
-   "istoric_pret": [],
-   "pret": null,
+   "istoric_pret": [
+    [
+     "2026-12-22",
+     380
+    ]
+   ],
+   "pret": 380,
+   "pret_notificat": 380,
    "prima_data": "2026-12-21",
+   "publicat": "2026-11-26",
+   "site": "storia",
    "status": "vechi",
-   "url": "https://www.storia.ro/ro/oferta/studio-47-mp-mobilat-renovat-etaj-1-balcon-2-locuri-de-parcare-t-IDJn7v"
+   "titlu": "Studio 47 mp, mobilat, renovat, etaj 1, balcon, 2 locuri de parcare, T",
+   "ultima_data": "2026-12-22",
+   "url": "https://www.storia.ro/ro/oferta/studio-47-mp-mobilat-renovat-etaj-1-balcon-2-locuri-de-parcare-t-IDJn7v",
+   "zona": "tractorul"
   },
   "https://www.storia.ro/ro/oferta/studio-avantgarden-coresi-kasper-development-IDIP4l": {
    "istoric_pret": [],
@@ -10937,17 +11384,17 @@
    "istoric_pret": [
     [
      "2026-12-22",
-     530
+     500
     ]
    ],
-   "motiv": "pret",
-   "pret": 530,
+   "motiv": "limita",
+   "pret": 500,
    "pret_respins": 530,
    "prima_data": "2026-12-22",
    "publicat": "2026-12-09",
    "site": "storia",
-   "status": "respins",
-   "titlu": "!Studio cochet, armonios si luminos, Uno Residence, Brasov",
+   "status": "in_asteptare",
+   "titlu": "Studio cochet, armonios si luminos, Uno Residence, Brasov",
    "ultima_data": "2026-12-22",
    "url": "https://www.storia.ro/ro/oferta/studio-cochet-armonios-si-luminos-uno-residence-brasov-IDJuhe",
    "zona": "avantgarden"
