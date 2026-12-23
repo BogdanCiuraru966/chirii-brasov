@@ -4233,6 +4233,82 @@
    "url": "https://www.romimo.ro/anunturi/imobiliare/de-inchiriat/apartamente/apartamente-1-camera/anunt/apartament-cu-1-camera-de-inchiriat-in-avantgarden/d451150e071i73hi231440297203d0gf.html",
    "zona": "avantgarden"
   },
+  "https://www.romimo.ro/anunturi/imobiliare/de-inchiriat/apartamente/apartamente-1-camera/anunt/direct-proprietar-apartament-de-inchiriat-in-brasov-cartier-tractoru-complex-blue-rezidence/i18ig08f74d0746hd4hg53de31e8386f.html": {
+   "amprenta": {
+    "camere": null,
+    "etaj": null,
+    "pret": 500,
+    "suprafata": 50.0,
+    "tokens": [
+     "acces",
+     "amplasarea",
+     "blue",
+     "caracterizata",
+     "cartier",
+     "catre",
+     "complex",
+     "constructii",
+     "direct",
+     "dispune",
+     "etaje",
+     "gradina",
+     "inaltime",
+     "interes",
+     "labis",
+     "loc",
+     "maximum",
+     "nicolae",
+     "nord",
+     "ofera",
+     "orasului",
+     "parcare",
+     "parterul",
+     "pietonal",
+     "prin",
+     "proprie",
+     "proprietar",
+     "proprietatea",
+     "punctele",
+     "rapid",
+     "redus",
+     "regim",
+     "rezidence",
+     "situata",
+     "strada",
+     "tractoru",
+     "unui"
+    ],
+    "zona": "tractorul"
+   },
+   "detalii": {
+    "camere": "necunoscut",
+    "comision": "necunoscut",
+    "descriere": "Apartament de inchiriat in Brasov, Cartier Tractoru, complex Blue Rezidence. Proprietatea este situată în zona de nord a orașului Brașov, pe strada Nicolae Labiș la parterul unui bloc cu 3 etaje și dispune de grădina proprie și loc de parcare. Zonă caracterizată prin construcții cu regim de înălțime redus, de maximum P+3 etaje. Amplasarea oferă acces pietonal rapid către punctele de interes: 140 m până la Mega Image și 800 m până la Mall Coresi. În imediata apropiere se află magazine, școli, grădinițe, cabinete medicale, parcuri și diverse spatii comerciale, iar stradă și zonele de parcare sunt complet asfaltate. Apartamentul se închiriază complet mobilat și utilat, are o suprafață de 50 mp și o compartimentare funcțională. Interiorul este compus din living cu bucătărie deschisă și zonă de luat masă, un dormitor, hol și baie. Utilități (gaz, apă, energie electrică) dispun de contorizare individuală pentru fiecare unitate în parte. Dotări și finisaje: Frigider LG, două televizoare Samsung, mașînă de spălat și uscător de rufe Beko; Centrală termică proprie Immergas; mobilierul este realizat pe comandă pentru a optimiza spațiul disponibil. Finisaje: Bloc termpoizolat, pardoseli din parchet și gresie, tâmplărie exterioară din termopan și ușă metalică la intrarea dinspre scară blocului. Proprietatea dispune de o grădină proprie împrejmuită cu gard metalic. Această include o ușă de acces direct în apartament, oferind o două cale de intrare față de cea principală din casa scării. În preț este inclus un loc de parcare, aflat în proprietate, situat în fața apartamentului. Preț de închiriere 500 euro lunar. ID anunț : 1794390589",
+    "etaj": null,
+    "parcare": "da",
+    "publicat": null,
+    "suprafata": 50.0,
+    "vanzator": "agentie",
+    "vanzator_incredere": "medie"
+   },
+   "istoric_pret": [
+    [
+     "2026-12-23",
+     500
+    ]
+   ],
+   "pret": 500,
+   "pret_notificat": 500,
+   "prima_data": "2026-12-23",
+   "scor": 40,
+   "site": "romimo",
+   "status": "trimis",
+   "titlu": "Direct proprietar - Apartament de inchiriat in Brasov, Cartier Tractoru, complex Blue Rezidence",
+   "trimis_la": "2026-12-23",
+   "ultima_data": "2026-12-23",
+   "url": "https://www.romimo.ro/anunturi/imobiliare/de-inchiriat/apartamente/apartamente-1-camera/anunt/direct-proprietar-apartament-de-inchiriat-in-brasov-cartier-tractoru-complex-blue-rezidence/i18ig08f74d0746hd4hg53de31e8386f.html",
+   "zona": "tractorul"
+  },
   "https://www.romimo.ro/anunturi/imobiliare/de-inchiriat/apartamente/apartamente-1-camera/anunt/garsoniera-gata-de-mutare-37-mp-balcon-boxa-avantgarden-bartolomeu-brasov/ifddi21f062f7ee3284f864f97467225.html": {
    "istoric_pret": [
     [
@@ -6289,7 +6365,7 @@
    "status": "trimis",
    "titlu": "Garsoniera de inchiriat in zona Tractorul",
    "trimis_la": "2026-12-22",
-   "ultima_data": "2026-12-22",
+   "ultima_data": "2026-12-23",
    "url": "https://www.romimo.ro/anunturi/imobiliare/de-inchiriat/apartamente/garsoniera/anunt/garsoniera-de-inchiriat-in-zona-tractorul/9f9diddhi9ed790f2i7h96317g83fi12.html",
    "zona": "tractorul"
   },
@@ -6853,18 +6929,30 @@
    "zona": "tractorul"
   },
   "https://www.storia.ro/ro/oferta/acces-facil-IDEwgL": {
+   "detalii": {
+    "camere": "garsoniera",
+    "comision": "necunoscut",
+    "descriere": "Alpin Real Estate Comision chirias 50% dintr-o chirie Descopera aceasta proprietate ideala pentru familie, garsoniera, situata in zona Bartolomeu. DETALII TEHNICE: - Suprafata utila 30mp - Compartimentare decomandata - Camera Hol, Baie si Balcon BENEFICII: - Disponibilitate imediata - Costuri mici pentru intretinere - Vedere frumoasa - Luminoasa si insorita - Acces facil - Se inchiriaza mobilata si uilata conform fotografii Nu se accepta animale de companie. Se solicita 1chirie + 1 chirie garantie, total 500 euro. Pentru mai multe detalii sau pentru a programa o vizionare, nu ezitati sa ne contactati. Garantez seriozitate si consultanta personalizata! Mircea Danciu Consultant imobiliar. Tel: 0733.515.515\nAlte costuri lunare (nu chiria): 250 €",
+    "etaj": 2,
+    "parcare": "nementionat",
+    "publicat": "2025-08-06",
+    "suprafata": 30.0,
+    "vanzator": "agentie",
+    "vanzator_incredere": "mare"
+   },
    "istoric_pret": [
     [
      "2026-12-21",
      280
     ]
    ],
-   "motiv": "limita",
+   "motiv": "zona",
    "pret": 280,
+   "pret_respins": 280,
    "prima_data": "2026-12-21",
    "publicat": "2025-08-06",
    "site": "storia",
-   "status": "in_asteptare",
+   "status": "respins",
    "titlu": "Acces Facil",
    "ultima_data": "2026-12-23",
    "url": "https://www.storia.ro/ro/oferta/acces-facil-IDEwgL",
@@ -7472,18 +7560,30 @@
    "zona": "tractorul"
   },
   "https://www.storia.ro/ro/oferta/apartament-2-camere-de-nchiriat-parcare-bartolomeu-mountain-view-IDHLG4": {
+   "detalii": {
+    "camere": "2-camere",
+    "comision": "da",
+    "descriere": "Se oferă spre închiriere un apartament de 2 camere decomandat, situat în cartierul Mountain View, într-un ansamblu rezidențial liniștit și bine organizat. Locuința beneficiază de o compartimentare practică, fiind compusă din living spațios și luminos, dormitor confortabil, bucătărie complet mobilată și utilată, baie modernă și un balcon. Apartamentul se închiriază mobilat și echipat, oferind un nivel ridicat de confort pentru viitorii chiriași. În plus, este inclus un loc de parcare. Proprietatea este destinată exclusiv persoanelor nefumătoare și fără animale de companie, pentru menținerea unui ambient curat și bine întreținut. Zona se remarcă prin acces facil către puncte de interes, spații verzi și mijloace de transport, oferind un cadru ideal pentru un stil de viață echilibrat. Pentru informații suplimentare și programarea unei vizionări, vă stau cu plăcere la dispoziție. Termenul prevăzut pentru închirierea acestui apartament este de minim un an de zile, cu posibilitatea prelungirii acestuia. Nu se acceptă animale de companie. Se solicită o chirie în avans, alături de o garanție în cuantumul unei chirii lunare. Comisionul agenției: 50% + TVA din contravaloarea unei chirii, o singură dată. Vă invităm cu drag să vizionați această proprietate, iar pentru acest lucru vă stau la dispoziție!",
+    "etaj": null,
+    "parcare": "da",
+    "publicat": "2026-07-02",
+    "suprafata": 54.0,
+    "vanzator": "agentie",
+    "vanzator_incredere": "mare"
+   },
    "istoric_pret": [
     [
      "2026-12-21",
      500
     ]
    ],
-   "motiv": "limita",
+   "motiv": "zona",
    "pret": 500,
+   "pret_respins": 500,
    "prima_data": "2026-12-21",
    "publicat": "2026-07-02",
    "site": "storia",
-   "status": "in_asteptare",
+   "status": "respins",
    "titlu": "Apartament 2 camere de închiriat, parcare | Bartolomeu, Mountain View",
    "ultima_data": "2026-12-23",
    "url": "https://www.storia.ro/ro/oferta/apartament-2-camere-de-nchiriat-parcare-bartolomeu-mountain-view-IDHLG4",
@@ -11496,18 +11596,30 @@
    "zona": "avantgarden"
   },
   "https://www.storia.ro/ro/oferta/oferta-rezervata-apartament-doua-camere-bucataria-mobilata-si-utilat-IDJrHL": {
+   "detalii": {
+    "camere": "2-camere",
+    "comision": "necunoscut",
+    "descriere": "Comision chirias: 50% din contravaloarea unei chirii, o singura data. ASCENDENT IMOBILIARE propune spre inchiriere un apartament in Exclusivitate cu doua camere, calduros si luminos, mobilata si utilata doar bucataria , suprafata utila de 50 mp in zona Avangarden Bartolomeu. Imobilul este compus living , dormitor, bucatarie, baie, debara,balcon, boxa si loc de parcare. Amplasat intr-o zona cu acces facil la supermarketuri, , farmacii, scoli, gradinite, statie autobuz. Va invitam sa explorati fiecare detaliu, chiar din locul in care va aflati, prin turul virtual 3D: s: show ?m=uJ2NRun5Amo Pentru detalii suplimentare si programarea unei vizionari, va stam cu drag la dispozitie. Consilier dedicat acestei oferte: doamna Elena Cazacu 0760 466 211 Detalii, fotografii suplimentare si alte variante similare exclusive: .ascendentimobiliare.ro",
+    "etaj": 3,
+    "parcare": "da",
+    "publicat": "2026-12-05",
+    "suprafata": 50.0,
+    "vanzator": "agentie",
+    "vanzator_incredere": "mare"
+   },
    "istoric_pret": [
     [
      "2026-12-22",
      350
     ]
    ],
-   "motiv": "limita",
+   "motiv": "zona",
    "pret": 350,
+   "pret_respins": 350,
    "prima_data": "2026-12-22",
    "publicat": "2026-12-05",
    "site": "storia",
-   "status": "in_asteptare",
+   "status": "respins",
    "titlu": "OFERTA REZERVATA!!Apartament doua camere, bucataria mobilata si utilat",
    "ultima_data": "2026-12-23",
    "url": "https://www.storia.ro/ro/oferta/oferta-rezervata-apartament-doua-camere-bucataria-mobilata-si-utilat-IDJrHL",
@@ -11980,19 +12092,30 @@
    "url": "https://www.storia.ro/ro/oferta/studio-avantgarden-coresi-kasper-development-IDIP4l"
   },
   "https://www.storia.ro/ro/oferta/studio-cochet-armonios-si-luminos-uno-residence-brasov-IDJuhe": {
+   "detalii": {
+    "camere": "2-camere",
+    "comision": "necunoscut",
+    "descriere": "Comision chirias: 50% + TVA din contravaloarea unei chirii lunare, o singura data ASCENDENT IMOBILIARE va propune spre inchiriere o oferta aflata in complexul Uno Residence Brasov. Apartamentul tip studio se desfasoara pe o suprafata utila de 41mp, dupa cum urmeaza: hol generos cu dressing, baie, dormitor, living cu iesire spre balcon si bucatarie inchisa. Va invitam sa experimentati o vizionare initiala, din locatia unde va aflati, chiar acum, prin accesarea turului virtual: Tur virtual tridimensional: s: show ?m=6Ndhb5T73yy Spatiul armonios amenajat, pus in valoare de multa lumina naturala, se inchiriaza complet mobilat si echipat cu toate electrocasnicele necesare unui trai confortabil. Un plus de confort il aduce incalzirea in pardoseala. In completarea spatiului pregatit sa devina ,,acasa\" pentru cineva care isi doreste un camin primitor si cald, vine locul de parcare si boxa de la subsolul cladirii, cu suprafata de 15,5 mp. Pentru a cunoaste in detaliu avantajele de a locui aici, ne vedem la vizionare. Ganduri bune! Pentru a cunoaste avantajele de a locui aici, ne vedem la vizionare. Consilier specializat pe aleasa oferta: doamna Monica Naghi Telefon WhatsApp: 0760 851 889 Detalii, fotografii suplimentare si alte oferte similare exclusive: .ascendentimobiliare.ro",
+    "etaj": null,
+    "parcare": "da",
+    "publicat": "2026-12-09",
+    "suprafata": 41.0,
+    "vanzator": "agentie",
+    "vanzator_incredere": "mare"
+   },
    "istoric_pret": [
     [
      "2026-12-22",
      500
     ]
    ],
-   "motiv": "limita",
+   "motiv": "zona",
    "pret": 500,
-   "pret_respins": 530,
+   "pret_respins": 500,
    "prima_data": "2026-12-22",
    "publicat": "2026-12-09",
    "site": "storia",
-   "status": "in_asteptare",
+   "status": "respins",
    "titlu": "Studio cochet, armonios si luminos, Uno Residence, Brasov",
    "ultima_data": "2026-12-23",
    "url": "https://www.storia.ro/ro/oferta/studio-cochet-armonios-si-luminos-uno-residence-brasov-IDJuhe",
