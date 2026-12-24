@@ -100,7 +100,8 @@ def _host(url: str) -> str:
 class Runner:
     def __init__(self, cfg: Config, state: State, fetcher: Fetcher, tg: Telegram, ai: AiClient,
                  today: date, debug_dir: Path | None = None, only: set[str] | None = None,
-                 first_run: bool = False, unde: str = "github", clock=time.monotonic):
+                 first_run: bool = False, unde: str = "github", clock=time.monotonic,
+                 checkpoint=None):
         self.cfg = cfg
         self.state = state
         self.fetcher = fetcher
@@ -122,6 +123,9 @@ class Runner:
             self.max_seconds = cfg.http.max_durata_minute * 60
         self._clock = clock
         self._start = clock()
+        # Salvează starea pe parcurs: dacă rularea e oprită (timp depășit pe GitHub, Mac închis),
+        # paginile de anunț citite și alertele trimise nu se pierd și nu se retrimit.
+        self._checkpoint = checkpoint or (lambda: None)
         self.stats.prima_rulare = first_run
         self.stats.limita_detalii = self.detail_limit
 
@@ -304,6 +308,8 @@ class Runner:
                 if lst.detalii_ok:
                     self.state.cache_details(lst.key, lst)
             ready.append(c)
+            if sum(per_host.values()) % 10 == 0:
+                self._checkpoint()
         return ready
 
     # 5. filtre
@@ -410,6 +416,7 @@ class Runner:
             for o in c.others:
                 self.state.mark(o.key, DUPLICAT, duplicat_de=lst.key, pret_notificat=o.pret,
                                 amprenta=dedup.fingerprint(o))
+            self._checkpoint()
             if c.kind == "scadere":
                 self.stats.scaderi += 1
             elif c.kind == "mai_ieftin":
@@ -439,7 +446,9 @@ class Runner:
                 continue
             cands.append(Candidate(lst, kind, filtru, pret_vechi, reeval))
 
+        self._checkpoint()
         ready = self.fetch_details(cands)
+        self._checkpoint()
         passed = self.filter_and_score(ready)
         self.notify(self.deduplicate(passed))
 
@@ -592,13 +601,28 @@ def main(argv: list[str] | None = None) -> int:
 
     ai = AiClient(cfg, os.environ.get("ANTHROPIC_API_KEY"))
     only = {s.strip().lower() for s in args.doar.split(",")} if args.doar else None
-    runner = Runner(cfg, state, fetcher, tg, ai, today, debug_dir=ROOT / "debug", only=only,
-                    first_run=first_run, unde=unde)
-
     save = not args.dry_run or args.salveaza_stare
+    runner = Runner(cfg, state, fetcher, tg, ai, today, debug_dir=ROOT / "debug", only=only,
+                    first_run=first_run, unde=unde,
+                    checkpoint=(lambda: state.save(own_state)) if save else None)
+
+    # GitHub oprește jobul la timp depășit cu SIGINT/SIGTERM: le tratăm ca întrerupere și salvăm.
+    import signal
+
+    def _on_term(signum, frame):
+        raise KeyboardInterrupt(f"semnal {signum}")
+
+    signal.signal(signal.SIGTERM, _on_term)
     try:
         runner.run()
         state.ultima_rulare = today.isoformat()
+    except KeyboardInterrupt:
+        log.warning("rulare întreruptă; salvez ce am găsit până acum")
+        if save:
+            state.save(own_state)
+        tg.send(f"<b>Chirii{' (Mac)' if args.local else ''}: rulare întreruptă</b>\n"
+                "Ce s-a găsit până acum e salvat; rularea următoare continuă de unde a rămas.")
+        return 130
     except Exception as e:
         log.error("rularea a eșuat:\n%s", traceback.format_exc())
         tg.send(f"<b>Chirii{' (Mac)' if args.local else ''}: rularea a eșuat</b>\n"

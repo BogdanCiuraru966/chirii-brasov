@@ -255,3 +255,32 @@ def test_olx_stare_prerandata():
 ])
 def test_regex_linkuri_verificate(site, url, ok):
     assert bool(get_parser(site).AD_HREF.search(url)) == ok
+
+
+def test_stare_salvata_pe_parcurs():
+    saves = []
+    items = [storia_item(f"x-ID{i}", "Garsonieră Avantgarden 3", 350, rooms="ONE") for i in range(3)]
+    url = "https://www.storia.ro/ro/rezultate/inchiriere/apartament/brasov/brasov/bartolomeu-nord"
+    routes = {url: storia_list_html(items)}
+    for i in range(3):
+        routes[f"https://www.storia.ro/ro/oferta/x-ID{i}"] = storia_ad_html(
+            "G", f"Avantgarden 3 nr {i}, loc de parcare.", 350, rooms="1", floor=f"floor_{i}")
+    cfg = make_cfg(ai_activ=False, surse=[{"nume": "storia", "zona": "avantgarden", "url": url}])
+    tg = Telegram(None, None, dry_run=True)
+    Runner(cfg, State(), FakeFetcher(routes), tg, AiClient(cfg, None), D, checkpoint=lambda: saves.append(1)).run()
+    assert len(saves) >= 5  # după colectare, după detalii și după fiecare alertă
+
+
+def test_intrerupere_salveaza_starea(tmp_path, monkeypatch):
+    from chirii import main as M
+
+    (tmp_path / "storia_lista.html").write_text(storia_list_html([storia_item("a-ID1", "Ap 2 camere", 420)]))
+
+    def boom(self):
+        self.state.mark("https://x.ro/k", "trimis", pret_notificat=1)
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(M.Runner, "run", boom)
+    st = tmp_path / "state.json"
+    rc = M.main(["--offline", str(tmp_path), "--state", str(st), "--doar", "storia"])
+    assert rc == 130 and "https://x.ro/k" in st.read_text()
