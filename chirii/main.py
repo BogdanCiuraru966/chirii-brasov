@@ -16,6 +16,7 @@ import argparse
 import logging
 import os
 import sys
+import time
 import traceback
 from collections import Counter
 from dataclasses import dataclass, field
@@ -99,7 +100,7 @@ def _host(url: str) -> str:
 class Runner:
     def __init__(self, cfg: Config, state: State, fetcher: Fetcher, tg: Telegram, ai: AiClient,
                  today: date, debug_dir: Path | None = None, only: set[str] | None = None,
-                 first_run: bool = False):
+                 first_run: bool = False, unde: str = "github", clock=time.monotonic):
         self.cfg = cfg
         self.state = state
         self.fetcher = fetcher
@@ -108,17 +109,29 @@ class Runner:
         self.today = today
         self.debug_dir = debug_dir
         self.only = only
+        self.unde = unde
         self.stats = RunStats(zi=today)
+        self.stats.unde = unde
         self._fara_detalii: set[str] = set()  # anunțuri ale căror pagini nu le putem citi deloc
         self.first_run = first_run
-        self.detail_limit = cfg.http.max_detalii_prima_rulare if first_run else cfg.http.max_detalii_per_site
+        if unde == "local":
+            self.detail_limit = cfg.local.max_detalii_per_site
+            self.max_seconds = cfg.local.max_durata_minute * 60
+        else:
+            self.detail_limit = cfg.http.max_detalii_prima_rulare if first_run else cfg.http.max_detalii_per_site
+            self.max_seconds = cfg.http.max_durata_minute * 60
+        self._clock = clock
+        self._start = clock()
         self.stats.prima_rulare = first_run
         self.stats.limita_detalii = self.detail_limit
+
+    def time_left(self) -> bool:
+        return self._clock() - self._start < self.max_seconds
 
     # 1. colectare
     def collect(self) -> dict[str, tuple[Listing, bool]]:
         merged: dict[str, tuple[Listing, bool]] = {}
-        sources = [s for s in self.cfg.surse_active() if not self.only or s.nume in self.only]
+        sources = [s for s in self.cfg.surse_active(self.unde) if not self.only or s.nume in self.only]
         for s in _interleave(sources):
             label = f"{s.nume}/{s.zona}"
             n = 2
@@ -127,22 +140,27 @@ class Runner:
                 n += 1
             st = self.stats.surse[label] = SourceStat()
             parser = get_parser(s.nume, self.cfg.curs_eur_ron)
-            first_url = parser.prepare_url(s.url, self.cfg.price_negotiable_max)
+            url: str | None = parser.prepare_url(s.url, self.cfg.price_negotiable_max)
+            auto = s.zona == "auto"
             items: dict[str, Listing] = {}
-            for page in range(1, s.pagini + 1):
-                url = first_url if page == 1 else parser.page_url(first_url, page)
-                if url is None:
+            seen_urls: set[str] = set()
+            page = 0
+            while url and page < s.pagini:
+                if not self.time_left():
+                    st.avertismente.append(f"oprit la pagina {page + 1}: limita de timp a rulării")
                     break
+                page += 1
+                seen_urls.add(url)
                 try:
                     html = self.fetcher.get(url, s.nume, "lista")
                 except FetchError as e:
                     if page == 1:
                         st.eroare = e.motiv
-                    else:
+                    elif "404" not in e.motiv:  # 404 după pagina 1 = am trecut de ultima pagină
                         st.avertismente.append(f"pagina {page}: {e.motiv}")
                     log.warning("%s (pagina %d): %s", label, page, e)
                     break
-                res = parser.parse_list(html, url, s.zona)
+                res = parser.parse_list(html, url, "" if auto else s.zona, page_no=page)
                 if page == 1:
                     st.strategie = res.strategie
                     st.avertismente.extend(res.avertismente)
@@ -154,18 +172,23 @@ class Runner:
                     break  # ultima pagină (sau site-ul ignoră parametrul de pagină)
                 for i in new:
                     items[i.key] = i
+                url = res.next_url if res.next_url not in seen_urls else None
             st.anunturi = len(items)
-            log.info("%s: %d anunțuri (strategie: %s)", label, len(items), st.strategie or "-")
-            res_items = list(items.values())
-            for it in res_items:
-                it.zona_confirmata = not s.filtru_cuvinte
+            st.pagini = page
+            log.info("%s: %d anunțuri în %d pagini (strategie: %s)", label, len(items), page, st.strategie or "-")
+            filtru = s.filtru_cuvinte or auto
+            for it in items.values():
+                it.zona_confirmata = not filtru
                 prev = merged.get(it.key)
                 if prev is None:
-                    merged[it.key] = (it, s.filtru_cuvinte)
+                    merged[it.key] = (it, filtru)
                 else:
                     # aceeași pagină găsită de două surse: dacă una garantează zona, ajunge
-                    prev[0].zona_confirmata = prev[0].zona_confirmata or it.zona_confirmata
-                    merged[it.key] = (prev[0], prev[1] and s.filtru_cuvinte)
+                    p_lst = prev[0]
+                    p_lst.zona_confirmata = p_lst.zona_confirmata or it.zona_confirmata
+                    if not p_lst.zona and it.zona:
+                        p_lst.zona = it.zona
+                    merged[it.key] = (p_lst, prev[1] and filtru)
         return merged
 
     def _save_debug(self, label: str, html: str) -> None:
@@ -246,8 +269,8 @@ class Runner:
             restored = False
             if is_excluded(host, self.cfg.http.domenii_fara_cereri):
                 self._fara_detalii.add(lst.key)
-            elif per_host[host] >= self.detail_limit:
-                if not self._fallback(c, "limita"):
+            elif per_host[host] >= self.detail_limit or not self.time_left():
+                if not self._fallback(c, "limita" if self.time_left() else "timp"):
                     continue
                 restored = True
             else:
@@ -325,7 +348,7 @@ class Runner:
             c = by_key[canon.key]
             c.others = others
             if match:
-                ref = (self.state.get(match) or {}).get("pret_notificat")
+                ref = (self.state.known(match) or {}).get("pret_notificat")
                 if price_dropped(ref, canon.pret, self.cfg):
                     c.kind, c.pret_vechi = "mai_ieftin", ref
                     out.append(c)
@@ -403,14 +426,14 @@ class Runner:
         self.stats.analizate = len(items)
         cands: list[Candidate] = []
         for key, (lst, filtru) in items.items():
-            prev = dict(self.state.get(key) or {}) or None
+            prev = self.state.known(key)
             self.state.observe(lst, self.today)
             kind, pret_vechi, reeval = self.classify(prev, lst)
             if kind is None:
                 if prev and prev.get("status") == VECHI and not prev.get("pret_notificat"):
                     self.state.mark(key, VECHI, pret_notificat=lst.pret)
                 continue
-            motiv = prefilter(lst, self.cfg)
+            motiv = prefilter(lst, self.cfg, filtru)
             if motiv:
                 self.reject(lst, motiv)
                 continue
@@ -480,9 +503,12 @@ def verifica(directory: Path, cfg: Config) -> int:
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(prog="python -m chirii", description="Alerte de chirii Brașov")
     p.add_argument("--config", default=str(ROOT / "config.json"))
-    p.add_argument("--state", default=str(ROOT / "state.json"))
+    p.add_argument("--state", default=None, help="implicit state.json (GitHub) sau state_local.json (--local)")
+    p.add_argument("--local", action="store_true",
+                   help="rulează sursele marcate \"unde\": \"local\" (OLX, Lajumate, Imobiliare.ro) într-un browser vizibil")
+    p.add_argument("--programat", action="store_true", help="cu --local: rulează doar o dată pe zi (pentru launchd)")
     p.add_argument("--dry-run", action="store_true", help="nu trimite pe Telegram și nu salvează starea")
-    p.add_argument("--salveaza-stare", action="store_true", help="cu --dry-run: salvează totuși state.json")
+    p.add_argument("--salveaza-stare", action="store_true", help="cu --dry-run: salvează totuși starea")
     p.add_argument("--force", action="store_true", help="ignoră ora locală și „deja rulat azi”")
     p.add_argument("--offline", metavar="DIR", help="citește <site>_lista.html / <site>_anunt.html din DIR")
     p.add_argument("--doar", metavar="SITE[,SITE]", help="doar aceste surse, ex. storia,imoradar24")
@@ -492,13 +518,30 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return p.parse_args(argv)
 
 
+def load_dotenv(path: Path) -> None:
+    """Citește TG_TOKEN etc. din .env (folosit pe Mac). Variabilele deja setate au prioritate."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
 def main(argv: list[str] | None = None) -> int:
+    from dataclasses import replace
+
     args = parse_args(argv)
     logging.basicConfig(
         level=logging.DEBUG if args.verbose else logging.INFO,
         format="%(asctime)s %(levelname)-7s %(name)s: %(message)s",
         datefmt="%H:%M:%S",
     )
+    unde = "local" if args.local else "github"
+    if args.local:
+        load_dotenv(ROOT / ".env")
     token, chat = os.environ.get("TG_TOKEN"), os.environ.get("TG_CHAT_ID")
     tg = Telegram(token, chat, dry_run=args.dry_run)
 
@@ -512,30 +555,45 @@ def main(argv: list[str] | None = None) -> int:
     if args.verifica:
         return verifica(Path(args.verifica), cfg)
 
+    own_state = Path(args.state) if args.state else ROOT / ("state_local.json" if args.local else "state.json")
+    other_state = ROOT / ("state.json" if args.local else "state_local.json")
     now = datetime.now(ZoneInfo(cfg.fus_orar))
     today = now.date()
-    state = State.load(args.state, legacy_seen=ROOT / "seen.json")
+    state = State.load(own_state, legacy_seen=None if args.local else ROOT / "seen.json", extern=other_state)
 
-    manual = bool(args.force or args.offline or os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch")
-    ok, why = should_run(now, state, cfg, manual)
-    log.info("%s", why)
-    if not ok:
-        return 0
+    if args.local:
+        if args.programat and not args.force and state.already_ran(today):
+            log.info("rularea locală s-a făcut deja azi (%s); ies", today)
+            return 0
+    else:
+        manual = bool(args.force or args.offline or os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch")
+        ok, why = should_run(now, state, cfg, manual)
+        log.info("%s", why)
+        if not ok:
+            return 0
 
     if args.fara_ai:
-        from dataclasses import replace
         cfg = replace(cfg, ai=replace(cfg.ai, activ=False))
     first_run = state.ultima_rulare is None
-    if first_run:
-        # Bugetul de cereri crește o singură dată, cu diferența de pagini de anunț permise.
-        from dataclasses import replace
-        extra = max(0, cfg.http.max_detalii_prima_rulare - cfg.http.max_detalii_per_site)
-        cfg = replace(cfg, http=replace(cfg.http, max_cereri_per_site=cfg.http.max_cereri_per_site + extra))
-        log.info("prima rulare: până la %d pagini de anunț pe site", cfg.http.max_detalii_prima_rulare)
-    fetcher: Fetcher = OfflineFetcher(args.offline) if args.offline else PoliteFetcher(cfg.http)
+    if args.local:
+        # Pe Mac, sursele protejate sunt chiar ce vrem să citim: nu le mai excludem.
+        cfg = replace(cfg, http=replace(cfg.http, domenii_fara_cereri=()))
+
+    if args.offline:
+        fetcher: Fetcher = OfflineFetcher(args.offline)
+    elif args.local:
+        from .browser import BrowserFetcher
+        profil = Path(cfg.local.profil_browser)
+        if not profil.is_absolute():
+            cfg = replace(cfg, local=replace(cfg.local, profil_browser=str(ROOT / profil)))
+        fetcher = BrowserFetcher(cfg.local)
+    else:
+        fetcher = PoliteFetcher(cfg.http)
+
     ai = AiClient(cfg, os.environ.get("ANTHROPIC_API_KEY"))
     only = {s.strip().lower() for s in args.doar.split(",")} if args.doar else None
-    runner = Runner(cfg, state, fetcher, tg, ai, today, debug_dir=ROOT / "debug", only=only, first_run=first_run)
+    runner = Runner(cfg, state, fetcher, tg, ai, today, debug_dir=ROOT / "debug", only=only,
+                    first_run=first_run, unde=unde)
 
     save = not args.dry_run or args.salveaza_stare
     try:
@@ -543,12 +601,16 @@ def main(argv: list[str] | None = None) -> int:
         state.ultima_rulare = today.isoformat()
     except Exception as e:
         log.error("rularea a eșuat:\n%s", traceback.format_exc())
-        tg.send(f"<b>Chirii: rularea a eșuat</b>\n{esc(type(e).__name__)}: {esc(str(e)[:500])}")
+        tg.send(f"<b>Chirii{' (Mac)' if args.local else ''}: rularea a eșuat</b>\n"
+                f"{esc(type(e).__name__)}: {esc(str(e)[:500])}")
         if save:
-            state.save(args.state)  # observațiile făcute până aici sunt corecte
+            state.save(own_state)  # observațiile făcute până aici sunt corecte
         return 1
+    finally:
+        if hasattr(fetcher, "close"):
+            fetcher.close()
     if save:
-        state.save(args.state)
+        state.save(own_state)
     return 0
 
 

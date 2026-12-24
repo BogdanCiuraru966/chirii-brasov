@@ -44,7 +44,27 @@ def enrich(lst: Listing, cfg: Config) -> None:
     )
 
 
-def prefilter(lst: Listing, cfg: Config) -> str | None:
+def _all_zone_keywords(cfg: Config) -> tuple[str, ...]:
+    return tuple(k for kws in cfg.cuvinte_zona.values() for k in kws)
+
+
+def assign_zone(lst: Listing, cfg: Config) -> str | None:
+    """Pentru sursele „auto” (tot Brașovul): prima zonă ale cărei cuvinte apar în text."""
+    text = normalize(lst.text_complet())
+    for zona in cfg.zone:
+        if has_keyword(text, cfg.cuvinte_zona.get(zona, ())):
+            return zona
+    return None
+
+
+def other_zone_in(text_norm: str, cfg: Config) -> str | None:
+    """O zonă care nu ne interesează (Astra, Răcădău…), menționată fără vreo zonă de-a noastră."""
+    if not cfg.zone_alte or has_keyword(text_norm, _all_zone_keywords(cfg)):
+        return None
+    return has_keyword(text_norm, cfg.zone_alte)
+
+
+def prefilter(lst: Listing, cfg: Config, filtru_cuvinte: bool = False) -> str | None:
     """Filtrele care se pot aplica doar pe datele din listă (înainte de cereri suplimentare)."""
     if lst.pret is None:
         return "fara_pret"
@@ -53,12 +73,26 @@ def prefilter(lst: Listing, cfg: Config) -> str | None:
     rooms = rooms_from_structured(lst.structurat.get("camere")) or classify_rooms(lst.titlu, lst.text)
     if rooms != "necunoscut" and rooms not in cfg.tipuri:
         return "tip"
-    if has_keyword(normalize(f"{lst.titlu} {lst.text}"), cfg.cuvinte_excludere):
+    card = normalize(f"{lst.titlu} {lst.text}")
+    if has_keyword(card, cfg.cuvinte_excludere):
         return "excludere"
+    if other_zone_in(normalize(lst.titlu), cfg):
+        return "alta_zona"
+    # La sursele care nu garantează zona, cardul care arată clar altă zonă (de ex. eticheta
+    # „Astra, Brasov”) nu mai merită o cerere pentru pagina anunțului. „Bartolomeu” rămâne
+    # de verificat: Avantgarden e în Bartolomeu Nord.
+    if filtru_cuvinte and "bartolomeu" not in card and other_zone_in(card, cfg):
+        return "alta_zona"
     return None
 
 
 def zone_ok(lst: Listing, cfg: Config, filtru_cuvinte: bool) -> bool:
+    if not lst.zona:
+        zona = assign_zone(lst, cfg)
+        if zona is None:
+            return False
+        lst.zona = zona
+        return True
     if not filtru_cuvinte:
         return True
     kws = cfg.cuvinte_zona.get(lst.zona, ())

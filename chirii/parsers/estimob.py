@@ -1,8 +1,7 @@
 """Estimob: agenție (comision).
 
-SELECTORI NEVERIFICAȚI pe HTML real: se confirmă cu tests/fixtures/estimob_lista.html
-și estimob_anunt.html (vezi README, secțiunea „Parsere”). Până atunci, dacă AD_HREF
-nu se potrivește, parserul încearcă automat detecția fără regex și te avertizează.
+Linkurile au forma https://www.estimob.ro/<slug>-3710; paginare /pagina-2 (verificat pe
+24.12.2026). Multe oferte sunt marcate „Oferta indisponibila” și sunt excluse din config.
 """
 from __future__ import annotations
 
@@ -13,7 +12,7 @@ from .base import HtmlParser
 
 class EstimobParser(HtmlParser):
     SITE = "estimob"
-    AD_HREF = re.compile(r"estimob\.ro/[^?#]*\d{4,}")
+    AD_HREF = re.compile(r"estimob\.ro/[^/?#]+-\d{3,}$")
     CARD_SELECTOR = None
     DETAIL_SELECTOR = "[class*=description], [class*=descriere]"
     ALLOW_EXTERNAL = False

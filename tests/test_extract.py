@@ -138,6 +138,7 @@ def test_has_keyword_termen_intreg():
     # sume care SUNT chiria, deși au cuvinte „periculoase” în față
     ("Garsonieră Coresi, parcare în curte 340 EUR", 340),
     ("Garsonieră de la proprietar 340 €", 340),
+    ("Etaj 1 ¦ 450 €", 450),                     # elemente separate în card: nu „1 450”
 ])
 def test_parse_price_context(text, expected):
     assert parse_price(text) == expected

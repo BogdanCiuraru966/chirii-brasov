@@ -1,8 +1,6 @@
 """Blitz Imobiliare: agenție (comision).
 
-SELECTORI NEVERIFICAȚI pe HTML real: se confirmă cu tests/fixtures/blitz_lista.html
-și blitz_anunt.html (vezi README, secțiunea „Parsere”). Până atunci, dacă AD_HREF
-nu se potrivește, parserul încearcă automat detecția fără regex și te avertizează.
+Linkurile au forma https://www.blitz.ro/brasov/<slug>-blitz213398ai (verificat pe 24.12.2026).
 """
 from __future__ import annotations
 
@@ -13,7 +11,7 @@ from .base import HtmlParser
 
 class BlitzParser(HtmlParser):
     SITE = "blitz"
-    AD_HREF = re.compile(r"blitz\.ro/[^?#]*(?:inchiriere|oferta)[^?#]*\d{3,}")
+    AD_HREF = re.compile(r"blitz\.ro/[^?#]+-blitz\d+")
     CARD_SELECTOR = None
     DETAIL_SELECTOR = "[class*=description], [class*=descriere]"
     ALLOW_EXTERNAL = False

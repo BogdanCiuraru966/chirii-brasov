@@ -185,6 +185,33 @@ def parse_posted_date(text: str, today: date) -> date | None:
     return None
 
 
+_LOOSE_DATE = re.compile(
+    r"\b(?P<rel>azi|astazi|ieri)\b|\b(?P<d>\d{1,2})[./](?P<m>\d{1,2})[./](?P<y>\d{4})\b"
+    r"|\b(?P<d2>\d{1,2})\s+(?P<mn>ianuarie|februarie|martie|aprilie|mai|iunie|iulie|august|septembrie|octombrie"
+    r"|noiembrie|decembrie)(?:\s+(?P<y2>\d{4}))?\b"
+)
+
+
+def parse_loose_date(text: str, today: date) -> date | None:
+    """Ca parse_posted_date, dar acceptă și o dată fără etichetă („Brasov - 30 noiembrie 2026”)."""
+    d = parse_posted_date(text, today)
+    if d:
+        return d
+    m = _LOOSE_DATE.search(normalize(text))
+    if not m:
+        return None
+    try:
+        if m.group("rel"):
+            return today if m.group("rel") != "ieri" else today - timedelta(days=1)
+        if m.group("d"):
+            return date(int(m.group("y")), int(m.group("m")), int(m.group("d")))
+        y = int(m.group("y2")) if m.group("y2") else today.year
+        d = date(y, _LUNI[m.group("mn")], int(m.group("d2")))
+        return d.replace(year=y - 1) if d > today and not m.group("y2") else d
+    except ValueError:
+        return None
+
+
 # ---------------------------------------------------------------- camere
 
 _ROOM_PATTERNS: list[tuple[str, re.Pattern[str]]] = [

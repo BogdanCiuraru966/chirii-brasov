@@ -86,25 +86,22 @@ def similar(
 
 
 def group(listings: list[Listing], **kw: Any) -> list[list[Listing]]:
-    """Grupează anunțurile care par același apartament (union-find)."""
+    """Grupează anunțurile care par același apartament.
+
+    Un anunț intră într-un grup doar dacă seamănă cu TOATE anunțurile din grup. Altfel,
+    agențiile care folosesc același text pentru apartamente diferite (32, 34, 36 mp…) ar
+    ajunge înlănțuite într-un singur grup.
+    """
     fps = [fingerprint(x) for x in listings]
-    parent = list(range(len(listings)))
-
-    def find(i: int) -> int:
-        while parent[i] != i:
-            parent[i] = parent[parent[i]]
-            i = parent[i]
-        return i
-
-    for i in range(len(listings)):
-        for j in range(i + 1, len(listings)):
-            if listings[i].key != listings[j].key and similar(fps[i], fps[j], **kw):
-                parent[find(i)] = find(j)
-
-    groups: dict[int, list[Listing]] = {}
+    groups: list[list[int]] = []
     for i, lst in enumerate(listings):
-        groups.setdefault(find(i), []).append(lst)
-    return list(groups.values())
+        for g in groups:
+            if all(listings[j].key != lst.key and similar(fps[i], fps[j], **kw) for j in g):
+                g.append(i)
+                break
+        else:
+            groups.append([i])
+    return [[listings[i] for i in g] for g in groups]
 
 
 def pick_canonical(grp: list[Listing]) -> Listing:

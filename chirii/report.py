@@ -16,13 +16,15 @@ ROOMS_LABEL = {
 MOTIVE_LABEL = {
     "pret": "preț", "tip": "tip", "zona": "zonă", "zona_neconfirmata": "zonă neconfirmată",
     "parcare": "fără parcare", "excludere": "cuvinte excluse", "scor": "scor mic",
-    "ai_scor": "notă AI mică", "fara_pret": "fără preț",
+    "ai_scor": "notă AI mică", "fara_pret": "fără preț", "alta_zona": "altă zonă (Astra, Răcădău…)",
+    "disparut": "anunț șters",
 }
 
 
 @dataclass
 class SourceStat:
     anunturi: int = 0
+    pagini: int = 0
     strategie: str = ""
     eroare: str = ""
     avertismente: list[str] = field(default_factory=list)
@@ -50,6 +52,7 @@ class RunStats:
     noi_dar_vechi: int = 0
     prima_rulare: bool = False
     limita_detalii: int = 0
+    unde: str = "github"
 
 
 def seller_label(lst: Listing) -> str:
@@ -145,15 +148,22 @@ def format_summary(st: RunStats) -> str:
     total_cereri = sum(st.cereri.values())
     ok_surse = sum(1 for s in st.surse.values() if not s.eroare)
     lines = [
-        f"<b>Rezumat {st.zi.strftime('%d.%m.%Y')}</b>",
+        f"<b>Rezumat {st.zi.strftime('%d.%m.%Y')}{' (Mac, browser)' if st.unde == 'local' else ''}</b>",
         f"Analizate: {st.analizate} anunțuri din {ok_surse}/{len(st.surse)} surse ({total_cereri} cereri HTTP)",
         f"Noi trimise: {st.trimise_ok + st.trimise_nego} (OK {st.trimise_ok}, NEGOCIABIL {st.trimise_nego})"
         f" · Scăderi de preț: {st.scaderi + st.mai_ieftin}",
         f"Duplicate între site-uri: {st.duplicate}",
     ]
     if st.prima_rulare:
-        lines.insert(1, f"Prima rulare: am citit până la {st.limita_detalii} pagini de anunț pe site, "
-                        "ca să vină din prima și anunțurile mai vechi.")
+        lines.insert(1, "Prima rulare: am parcurs toate paginile și toate anunțurile, inclusiv cele vechi.")
+    if st.surse:
+        per_site: dict[str, list[int]] = {}
+        for k, src in st.surse.items():
+            agg = per_site.setdefault(k.split("/")[0], [0, 0])
+            agg[0] += src.anunturi
+            agg[1] += src.pagini
+        lines.append("Pe surse (anunțuri / pagini citite): " + esc(", ".join(
+            f"{k} {a}/{p}" for k, (a, p) in sorted(per_site.items()))))
     if st.noi_dar_vechi:
         lines.append(f"Din cele noi, {st.noi_dar_vechi} sunt publicate de mai mult de 3 zile "
                      "(nu apăreau pe primele pagini sau abia acum au intrat în filtre).")
@@ -162,6 +172,7 @@ def format_summary(st: RunStats) -> str:
             "limita": f"limita de {st.limita_detalii} pagini de anunț pe site", "blocat": "site blocat",
             "eroare": "erori la descărcare", "max_alerte": "limita de alerte pe rulare",
             "telegram": "eroare Telegram", "fara_detalii": "descrierea nu s-a putut citi",
+            "timp": "limita de timp a rulării",
         }
         parts = [f"{v} din cauza: {expl.get(k, k)}" for k, v in st.amanate.most_common()]
         lines.append(f"<b>Amânate pe rularea următoare: {st.in_asteptare}</b> ({esc('; '.join(parts))})")

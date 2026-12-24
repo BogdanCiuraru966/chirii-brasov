@@ -26,7 +26,8 @@ class Source:
     url: str
     filtru_cuvinte: bool = True
     activ: bool = True
-    pagini: int = 1          # câte pagini de rezultate citim (doar unde parserul știe paginarea)
+    pagini: int = 30         # câte pagini de rezultate citim, cel mult (ne oprim când nu mai apar anunțuri noi)
+    unde: str = "github"     # github = rulat de GitHub Actions; local = rulat de pe Mac, în browser
 
 
 @dataclass(frozen=True)
@@ -39,12 +40,26 @@ class HttpCfg:
     max_detalii_per_site: int = 6
     # La prima rulare (state.json gol) citim mai multe pagini de anunț, ca anunțurile
     # deja publicate să vină toate din prima, nu pe bucăți în zilele următoare.
-    max_detalii_prima_rulare: int = 25
+    max_detalii_prima_rulare: int = 300
+    # Limita reală e timpul: după atâtea minute nu mai deschidem pagini noi și salvăm starea.
+    max_durata_minute: float = 80
     respecta_robots: bool = True
     salveaza_html_debug: bool = True
     # Domenii cu protecție anti-bot: scriptul nu trimite nicio cerere spre ele,
     # nici măcar pentru detaliile unui anunț găsit prin Imoradar24.
     domenii_fara_cereri: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class LocalCfg:
+    """Setările runner-ului local (browser pe Mac)."""
+    profil_browser: str = ".browser-profile"   # folderul cu cookie-urile browserului (rămâne pe Mac)
+    canal: str = ""                             # "" = Chromium de la Playwright, "chrome" = Google Chrome instalat
+    pauza_min: float = 6
+    pauza_max: float = 12
+    asteptare_verificare_minute: float = 10     # cât așteaptă să rezolvi tu o verificare în fereastră
+    max_detalii_per_site: int = 300
+    max_durata_minute: float = 120
 
 
 @dataclass(frozen=True)
@@ -78,6 +93,7 @@ class Config:
     cuvinte_zona: dict[str, tuple[str, ...]]
     bonus_cuvinte: dict[str, int]
     cuvinte_excludere: tuple[str, ...]
+    zone_alte: tuple[str, ...]
     profil: Profil
     ora_locala: int
     fus_orar: str
@@ -95,9 +111,10 @@ class Config:
     http: HttpCfg
     surse: tuple[Source, ...]
     tip_sursa: dict[str, str] = field(default_factory=dict)
+    local: LocalCfg = field(default_factory=LocalCfg)
 
-    def surse_active(self) -> list[Source]:
-        return [s for s in self.surse if s.activ and s.zona in self.zone]
+    def surse_active(self, unde: str = "github") -> list[Source]:
+        return [s for s in self.surse if s.activ and s.unde == unde and (s.zona in self.zone or s.zona == "auto")]
 
 
 def _int_env(name: str, default: int) -> int:
@@ -148,12 +165,17 @@ def from_dict(raw: dict[str, Any]) -> Config:
                     url=str(s["url"]).strip(),
                     filtru_cuvinte=bool(s.get("filtru_cuvinte", True)),
                     activ=bool(s.get("activ", True)),
-                    pagini=max(1, min(5, int(s.get("pagini", 1)))),
+                    pagini=max(1, min(60, int(s.get("pagini", 30)))),
+                    unde=str(s.get("unde", "github")).strip().lower(),
                 )
             )
         except KeyError as e:
             errors.append(f"sursa #{i} nu are câmpul {e}")
     for s in surse:
+        if s.unde not in ("github", "local"):
+            errors.append(f"sursa {s.nume}/{s.zona}: unde={s.unde!r}; valori posibile: github, local")
+        if s.zona == "auto":
+            continue  # zona se stabilește din text, după cuvintele-cheie ale fiecărei zone
         if s.activ and s.filtru_cuvinte and not cuvinte_zona.get(s.zona):
             errors.append(f"sursa {s.nume}/{s.zona} cere filtru_cuvinte, dar cuvinte_zona[{s.zona!r}] lipsește")
         if not s.url.startswith(("http://", "https://")):
@@ -186,6 +208,7 @@ def from_dict(raw: dict[str, Any]) -> Config:
         cuvinte_zona=cuvinte_zona,
         bonus_cuvinte={normalize(k): int(v) for k, v in (raw.get("bonus_cuvinte") or {}).items()},
         cuvinte_excludere=_norm_list(raw.get("cuvinte_excludere")),
+        zone_alte=_norm_list(raw.get("zone_alte")),
         profil=Profil(**{k: prof[k] for k in Profil.__dataclass_fields__ if k in prof}),
         ora_locala=int(raw.get("ora_locala", 7)),
         fus_orar=str(raw.get("fus_orar", "Europe/Bucharest")),
@@ -209,6 +232,7 @@ def from_dict(raw: dict[str, Any]) -> Config:
         http=http,
         surse=tuple(surse),
         tip_sursa={k.lower(): v for k, v in (raw.get("tip_sursa") or {}).items()},
+        local=LocalCfg(**{k: (raw.get("local") or {})[k] for k in LocalCfg.__dataclass_fields__ if k in (raw.get("local") or {})}),
     )
 
 

@@ -218,18 +218,29 @@ def test_programare_ora_romaniei_iarna_si_vara():
     assert should_run(local(2027, 7, 1, 5, 7), st, cfg, True)[0]  # manual: mereu
 
 
-def test_imoradar24_spre_site_protejat_fara_nicio_cerere_acolo():
+def test_imoradar24_carduri_cu_link_oferta():
     lista = "https://www.imoradar24.ro/apartamente-de-inchiriat/judetul-brasov/brasov/tractorul"
-    ext = "https://www.imobiliare.ro/inchirieri-apartamente/brasov/tractorul/apartament-2-camere-X123"
-    html = card_list_html([(ext, "Apartament 2 camere Tractorul, loc de parcare", "425 EUR")],
+    ad = "https://www.imoradar24.ro/oferta/garsoniera-de-inchiriat-brasov-tractorul-mobilata-43-mp-2736687"
+    html = card_list_html([(ad, "Garsonieră, mobilată în Tractorul, loc de parcare", "370 EUR")],
                           base="https://www.imoradar24.ro")
     cfg = make_cfg(ai_activ=False, surse=[{"nume": "imoradar24", "zona": "tractorul", "url": lista,
                                            "filtru_cuvinte": False}])
-    state = State()
-    stats, tg, fetcher = run(state, {lista: html}, date(2026, 12, 21), cfg)
-    assert fetcher.calls == [lista]                       # nicio cerere spre imobiliare.ro
-    assert stats.trimise_ok == 1 and "imobiliare.ro" in tg.log[0]
-    assert "Parcare: da" in tg.log[0]
+    routes = {lista: html, ad: "<html><main><div class='description'>Garsonieră 43 mp, loc de parcare.</div></main></html>"}
+    stats, tg, _ = run(State(), routes, date(2026, 12, 21), cfg)
+    assert stats.surse["imoradar24/tractorul"].strategie == "carduri"
+    assert stats.trimise_ok == 1
+
+
+def test_domeniu_exclus_pe_github_nu_primeste_cereri_de_detalii():
+    lista = "https://www.olx.ro/imobiliare/apartamente-garsoniere-de-inchiriat/brasov/q-tractorul/"
+    ad = "https://www.olx.ro/d/oferta/garsoniera-tractorul-IDabc.html"
+    html = ('<html><body><div data-cy="l-card"><a href="' + ad + '"><h4>Garsonieră Tractorul, loc de parcare</h4></a>'
+            '<p data-testid="ad-price">380 €</p><p data-testid="location-date">Brasov - 30 noiembrie 2026</p></div></body></html>')
+    cfg = make_cfg(ai_activ=False, surse=[{"nume": "olx", "zona": "tractorul", "url": lista, "filtru_cuvinte": False}])
+    stats, tg, fetcher = run(State(), {lista: html}, date(2026, 12, 21), cfg)
+    assert not any("/d/oferta/" in u for u in fetcher.calls)  # doar paginile de listă
+    assert stats.trimise_ok == 1 and "Publicat: 30.11.2026" in tg.log[0]
+    assert "NEVERIFICAT" in tg.log[0]
 
 
 # ---------------------------------------------------------------- preț verificat

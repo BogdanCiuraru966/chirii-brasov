@@ -6,7 +6,10 @@ from .base import HtmlParser, ParseResult
 from .blitz import BlitzParser
 from .decent import DecentParser
 from .estimob import EstimobParser
+from .imobiliare import ImobiliareParser
 from .imoradar24 import Imoradar24Parser
+from .lajumate import LajumateParser
+from .olx import OlxParser
 from .publi24 import Publi24Parser
 from .rentola import RentolaParser
 from .romimo import RomimoParser
@@ -18,6 +21,7 @@ PARSERS: dict[str, type[HtmlParser]] = {
     for cls in (
         StoriaParser, Imoradar24Parser, RomimoParser, Publi24Parser, RentolaParser,
         BlitzParser, AscendentParser, TitaniaParser, EstimobParser, DecentParser,
+        OlxParser, LajumateParser, ImobiliareParser,
     )
 }
 
@@ -25,7 +29,8 @@ PARSERS: dict[str, type[HtmlParser]] = {
 DOMAINS: dict[str, str] = {
     "storia.ro": "storia", "imoradar24.ro": "imoradar24", "romimo.ro": "romimo", "publi24.ro": "publi24",
     "rentola.ro": "rentola", "blitz.ro": "blitz", "ascendent.ro": "ascendent", "titania.group": "titania",
-    "estimob.ro": "estimob", "decent.ro": "decent",
+    "estimob.ro": "estimob", "decent.ro": "decent", "olx.ro": "olx", "lajumate.ro": "lajumate",
+    "imobiliare.ro": "imobiliare",
 }
 
 

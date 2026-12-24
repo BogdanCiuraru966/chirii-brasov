@@ -91,7 +91,7 @@ class StoriaParser(HtmlParser):
         # Cele mai noi primele și fără anunțuri peste plafon: încap mai multe relevante pe pagina 1.
         return _set_query(url, priceMax=str(price_max), by="LATEST", direction="DESC")
 
-    def page_url(self, url: str, page: int) -> str | None:
+    def page_url(self, url: str, page: int, base_is_page: int = 1) -> str | None:
         parts = urlsplit(url)
         q = dict(parse_qsl(parts.query, keep_blank_values=True))
         q["page"] = str(page)

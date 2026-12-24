@@ -46,10 +46,14 @@ class State:
         data = data or {}
         self.ultima_rulare: str | None = data.get("ultima_rulare")
         self.anunturi: dict[str, dict[str, Any]] = data.get("anunturi", {})
+        # Starea celuilalt runner (GitHub <-> Mac), doar pentru citire: așa nu primești de
+        # două ori același anunț și nu apar conflicte git (fiecare scrie în fișierul lui).
+        self.externe: dict[str, dict[str, Any]] = {}
 
     # ---------- încărcare / salvare
     @classmethod
-    def load(cls, path: str | Path, legacy_seen: str | Path | None = None) -> State:
+    def load(cls, path: str | Path, legacy_seen: str | Path | None = None,
+             extern: str | Path | None = None) -> State:
         path = Path(path)
         if path.exists() and path.stat().st_size > 0:
             try:
@@ -67,6 +71,11 @@ class State:
             st = cls()
         if legacy_seen and not st.anunturi:
             st._migrate_seen(Path(legacy_seen))
+        if extern and Path(extern).exists() and Path(extern).stat().st_size > 0:
+            try:
+                st.externe = json.loads(Path(extern).read_text(encoding="utf-8")).get("anunturi", {})
+            except (json.JSONDecodeError, AttributeError):
+                log.warning("%s nu poate fi citit; îl ignor", Path(extern).name)
         return st
 
     def _migrate_seen(self, path: Path) -> None:
@@ -106,6 +115,20 @@ class State:
     # ---------- acces
     def get(self, key: str) -> dict[str, Any] | None:
         return self.anunturi.get(key)
+
+    def known(self, key: str) -> dict[str, Any] | None:
+        """Ce știm despre anunț din ambele stări. Prețul de referință e cel mai mic notificat."""
+        own, ext = self.anunturi.get(key), self.externe.get(key)
+        if own is None and ext is None:
+            return None
+        if own is None or own.get("status") in (None, IN_ASTEPTARE):
+            if ext and ext.get("status") in (TRIMIS, DUPLICAT, RESPINS):
+                return dict(ext)
+            return dict(own) if own else None
+        merged = dict(own)
+        if ext and ext.get("pret_notificat") and merged.get("pret_notificat"):
+            merged["pret_notificat"] = min(merged["pret_notificat"], ext["pret_notificat"])
+        return merged
 
     def observe(self, lst: Listing, today: date) -> PriceChange:
         """Înregistrează că anunțul a apărut azi, cu prețul curent."""
@@ -171,10 +194,11 @@ class State:
         return True
 
     def sent_fingerprints(self) -> list[tuple[str, dict[str, Any]]]:
-        return [
-            (k, e["amprenta"]) for k, e in self.anunturi.items()
-            if e.get("status") in (TRIMIS, DUPLICAT) and e.get("amprenta")
-        ]
+        own = [(k, e["amprenta"]) for k, e in self.anunturi.items()
+               if e.get("status") in (TRIMIS, DUPLICAT) and e.get("amprenta")]
+        ext = [(k, e["amprenta"]) for k, e in self.externe.items()
+               if k not in self.anunturi and e.get("status") in (TRIMIS, DUPLICAT) and e.get("amprenta")]
+        return own + ext
 
     # ---------- întreținere
     def already_ran(self, today: date) -> bool:

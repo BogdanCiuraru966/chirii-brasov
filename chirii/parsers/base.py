@@ -22,7 +22,7 @@ from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup, Tag
 
-from ..extract import parse_date_value, parse_posted_date, parse_price
+from ..extract import parse_date_value, parse_loose_date, parse_posted_date, parse_price
 from ..models import Listing, canonical_url
 
 log = logging.getLogger(__name__)
@@ -39,6 +39,67 @@ class ParseResult:
     items: list[Listing] = field(default_factory=list)
     strategie: str = ""
     avertismente: list[str] = field(default_factory=list)
+    next_url: str | None = None    # pagina următoare de rezultate, dacă am găsit-o
+
+
+_NEXT_TEXT = {"urmatoarea", "pagina urmatoare", "urmatoarea pagina", "inainte", "next", "›", "»", ">", "→",
+              "pagina urmatoare »", "next »", "urmatoarea »", "›› ", "»»"}
+_PAGE_PARAM = re.compile(r"[?&](?:page|pagina|pag|p|pg)=(\d+)", re.I)
+_PAGE_PATH = re.compile(r"(?:/|-)(?:pagina|page|p)[-/]?(\d+)/?(?:$|[?#])", re.I)
+
+
+def _page_number(href: str) -> int | None:
+    m = _PAGE_PARAM.search(href) or _PAGE_PATH.search(href)
+    return int(m.group(1)) if m else None
+
+
+def find_next_url(soup: BeautifulSoup, page_url: str, page_no: int) -> str | None:
+    """Linkul spre pagina `page_no + 1`, găsit în pagină, fără să știm structura site-ului.
+
+    Ordinea: rel="next"; un link cu textul „Următoarea” / „»” / „Next” sau aria-label
+    asemănător; un link al cărui număr de pagină (page=, pag=, /pagina-N) e page_no + 1;
+    un link cu textul exact „page_no + 1” pe același site.
+    """
+    host = urlsplit(page_url).netloc.lower()
+    current = canonical_url(page_url) + "?" + urlsplit(page_url).query
+
+    def ok(href: str | None) -> str | None:
+        if not href or _SKIP_HREF.search(href):
+            return None
+        absu = urljoin(page_url, href).split("#")[0]
+        if urlsplit(absu).netloc.lower() != host:
+            return None
+        if canonical_url(absu) + "?" + urlsplit(absu).query == current:
+            return None
+        return absu
+
+    for tag in soup.find_all(["link", "a"], rel=True):
+        rel = tag.get("rel")
+        rels = rel if isinstance(rel, list) else str(rel).split()
+        if "next" in [r.lower() for r in rels]:
+            u = ok(tag.get("href"))
+            if u:
+                return u
+    anchors = soup.find_all("a", href=True)
+    for a in anchors:
+        label = re.sub(r"\s+", " ", (a.get_text(" ", strip=True) or "")).strip()
+        label_n = label.lower().translate(str.maketrans("ăâîșşțţ", "aaisstt"))
+        aria = str(a.get("aria-label") or a.get("title") or "").lower().translate(str.maketrans("ăâîșşțţ", "aaisstt"))
+        if label_n in _NEXT_TEXT or "urmatoare" in aria or "next" in aria:
+            u = ok(a["href"])
+            if u:
+                return u
+    for a in anchors:
+        if _page_number(a["href"]) == page_no + 1:
+            u = ok(a["href"])
+            if u:
+                return u
+    for a in anchors:
+        if a.get_text(strip=True) == str(page_no + 1):
+            u = ok(a["href"])
+            if u:
+                return u
+    return None
 
 
 def soup_of(html: str) -> BeautifulSoup:
@@ -50,6 +111,12 @@ def soup_of(html: str) -> BeautifulSoup:
 
 def clean_text(node: Tag | BeautifulSoup, limit: int = 8000) -> str:
     return re.sub(r"\s+", " ", node.get_text(" ", strip=True))[:limit]
+
+
+def price_text(node: Tag | BeautifulSoup, limit: int = 8000) -> str:
+    """Textul pentru citirea prețului: elementele separate cu „¦”, ca „etaj 1” urmat de
+    „450 €” să nu devină „1 450 €” (spațiul e și separator de mii)."""
+    return re.sub(r"\s+", " ", node.get_text(" ¦ ", strip=True))[:limit]
 
 
 def next_data(soup: BeautifulSoup) -> dict[str, Any] | None:
@@ -126,6 +193,7 @@ class HtmlParser:
     PRICE_SELECTOR: str | None = None           # CSS în card
     DETAIL_SELECTOR: str | None = None          # CSS pentru descrierea din pagina anunțului
     DETAIL_PRICE_SELECTOR: str | None = None    # CSS pentru prețul din pagina anunțului
+    DATE_SELECTOR: str | None = None            # CSS în card pentru data publicării/reactualizării
     ALLOW_EXTERNAL: bool = False                # agregatoarele pot lega spre alte portaluri
     VERIFICAT: bool = False                     # True după ce există fixture real în tests/fixtures
 
@@ -137,14 +205,18 @@ class HtmlParser:
         """Hook: parametri de sortare / preț maxim adăugați URL-ului din config."""
         return url
 
-    def page_url(self, url: str, page: int) -> str | None:
-        """URL-ul paginii `page` (2, 3, …) de rezultate, sau None dacă nu știm paginarea site-ului."""
+    def page_url(self, url: str, page: int, base_is_page: int = 1) -> str | None:
+        """URL-ul paginii `page` (2, 3, …), dacă parserul știe paginarea site-ului.
+
+        None = o caută automat în pagină (find_next_url). `base_is_page` = pagina pe care
+        se află deja `url`."""
         return None
 
     # ---------- pagina de listă
-    def parse_list(self, html: str, page_url: str, zona: str) -> ParseResult:
+    def parse_list(self, html: str, page_url: str, zona: str, page_no: int = 1) -> ParseResult:
         soup = soup_of(html)
         res = ParseResult()
+        res.next_url = self.page_url(page_url, page_no + 1, base_is_page=page_no) or find_next_url(soup, page_url, page_no)
         strategies = [("structurat", self.structured_list), ("json-ld", self.jsonld_list), ("carduri", self.card_list)]
         if self.AD_HREF is not None:
             # Dacă regex-ul de link nu se mai potrivește (site schimbat), mai încercăm o dată fără el.
@@ -230,8 +302,10 @@ class HtmlParser:
         text = clean_text(card, 800)
         title_el = card.select_one(self.TITLE_SELECTOR) if self.TITLE_SELECTOR else card.find(["h2", "h3", "h4"])
         price_el = card.select_one(self.PRICE_SELECTOR) if self.PRICE_SELECTOR else None
-        price = parse_price(clean_text(price_el) if price_el else text, self.curs)
-        posted = parse_posted_date(text, date.today())
+        price = parse_price(price_text(price_el) if price_el else price_text(card, 800), self.curs)
+        date_el = card.select_one(self.DATE_SELECTOR) if self.DATE_SELECTOR else None
+        posted = (parse_loose_date(clean_text(date_el, 120), date.today()) if date_el is not None
+                  else parse_posted_date(text, date.today()))
         return Listing(url=link.split("#")[0], site=self.SITE, zona=zona,
                        titlu=clean_text(title_el, 200) if title_el else "", pret=price, text=text,
                        publicat=posted.isoformat() if posted else None)
@@ -270,7 +344,7 @@ class HtmlParser:
                 if len(ad_keys(parent) - {key}) > 0:
                     break  # am urcat în containerul listei
                 card = parent
-                if parse_price(clean_text(card, 600), self.curs):
+                if parse_price(price_text(card, 600), self.curs):
                     best = card
             if best is None:
                 continue
@@ -279,7 +353,7 @@ class HtmlParser:
             title = clean_text(heading, 200) if heading else a.get_text(" ", strip=True)[:200]
             posted = parse_posted_date(text, date.today())
             out.append(Listing(url=href, site=self.SITE, zona=zona, titlu=title,
-                               pret=parse_price(text, self.curs), text=text,
+                               pret=parse_price(price_text(best, 800), self.curs), text=text,
                                publicat=posted.isoformat() if posted else None))
         return out
 
@@ -307,7 +381,8 @@ class HtmlParser:
                 fs = o.get("floorSize")
                 val = fs.get("value") if isinstance(fs, dict) else fs
                 try:
-                    listing.suprafata = float(str(val).replace(",", ".")) if val else None
+                    area = float(str(val).replace(",", ".")) if val else None
+                    listing.suprafata = area if area and 12 <= area <= 250 else None
                 except ValueError:
                     pass
             rooms = o.get("numberOfRooms")
@@ -339,13 +414,14 @@ class HtmlParser:
             bad.decompose()
         page_node = soup.find("main") or soup.body or soup
         page_text = clean_text(page_node, 12000)
+        page_price_text = price_text(page_node, 12000)
 
         if not listing.descriere:
             node = main if main is not None else page_node
             listing.descriere = clean_text(node, 6000)
         if listing.pret_pagina is None:
             # Doar sume etichetate („Preț: …”, „Chirie: …”) din prima parte a paginii.
-            listing.pret_pagina = parse_price(page_text[:4000], self.curs, doar_etichetat=True)
+            listing.pret_pagina = parse_price(page_price_text[:4000], self.curs, doar_etichetat=True)
         if listing.publicat is None:
             d = parse_posted_date(page_text, date.today())
             listing.publicat = d.isoformat() if d else None
