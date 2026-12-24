@@ -19,6 +19,7 @@ import sys
 import time
 import traceback
 from collections import Counter
+from itertools import zip_longest
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
@@ -134,54 +135,43 @@ class Runner:
 
     # 1. colectare
     def collect(self) -> dict[str, tuple[Listing, bool]]:
-        merged: dict[str, tuple[Listing, bool]] = {}
+        """Citește paginile de rezultate pe rând de la fiecare sursă (pagina 1 de peste tot,
+        apoi pagina 2 …). Pauza obligatorie dintre două cereri spre același site se suprapune
+        astfel cu cererile spre celelalte site-uri, iar rularea e de câteva ori mai scurtă."""
         sources = [s for s in self.cfg.surse_active(self.unde) if not self.only or s.nume in self.only]
+        crawls: list[dict] = []
         for s in _interleave(sources):
             label = f"{s.nume}/{s.zona}"
             n = 2
             while label in self.stats.surse:
                 label = f"{s.nume}/{s.zona} #{n}"
                 n += 1
-            st = self.stats.surse[label] = SourceStat()
+            self.stats.surse[label] = SourceStat()
             parser = get_parser(s.nume, self.cfg.curs_eur_ron)
-            url: str | None = parser.prepare_url(s.url, self.cfg.price_negotiable_max)
+            crawls.append({"src": s, "label": label, "parser": parser, "page": 0, "items": {}, "seen": set(),
+                           "url": parser.prepare_url(s.url, self.cfg.price_negotiable_max), "done": False})
+
+        while any(not c["done"] for c in crawls):
+            if not self.time_left():
+                for c in crawls:
+                    if not c["done"]:
+                        self.stats.surse[c["label"]].avertismente.append(
+                            f"oprit după {c['page']} pagini: limita de timp a rulării")
+                        c["done"] = True
+                break
+            for c in crawls:
+                if not c["done"]:
+                    self._crawl_step(c)
+
+        merged: dict[str, tuple[Listing, bool]] = {}
+        for c in crawls:
+            s, st = c["src"], self.stats.surse[c["label"]]
+            st.anunturi, st.pagini = len(c["items"]), c["page"]
+            log.info("%s: %d anunțuri în %d pagini (strategie: %s)", c["label"], st.anunturi, st.pagini,
+                     st.strategie or "-")
             auto = s.zona == "auto"
-            items: dict[str, Listing] = {}
-            seen_urls: set[str] = set()
-            page = 0
-            while url and page < s.pagini:
-                if not self.time_left():
-                    st.avertismente.append(f"oprit la pagina {page + 1}: limita de timp a rulării")
-                    break
-                page += 1
-                seen_urls.add(url)
-                try:
-                    html = self.fetcher.get(url, s.nume, "lista")
-                except FetchError as e:
-                    if page == 1:
-                        st.eroare = e.motiv
-                    elif "404" not in e.motiv:  # 404 după pagina 1 = am trecut de ultima pagină
-                        st.avertismente.append(f"pagina {page}: {e.motiv}")
-                    log.warning("%s (pagina %d): %s", label, page, e)
-                    break
-                res = parser.parse_list(html, url, "" if auto else s.zona, page_no=page)
-                if page == 1:
-                    st.strategie = res.strategie
-                    st.avertismente.extend(res.avertismente)
-                    if not res.items:
-                        st.eroare = "0 anunțuri (pagină goală, blocată sau structură schimbată)"
-                        self._save_debug(label, html)
-                new = [i for i in res.items if i.key not in items]
-                if not new:
-                    break  # ultima pagină (sau site-ul ignoră parametrul de pagină)
-                for i in new:
-                    items[i.key] = i
-                url = res.next_url if res.next_url not in seen_urls else None
-            st.anunturi = len(items)
-            st.pagini = page
-            log.info("%s: %d anunțuri în %d pagini (strategie: %s)", label, len(items), page, st.strategie or "-")
             filtru = s.filtru_cuvinte or auto
-            for it in items.values():
+            for it in c["items"].values():
                 it.zona_confirmata = not filtru
                 prev = merged.get(it.key)
                 if prev is None:
@@ -194,6 +184,42 @@ class Runner:
                         p_lst.zona = it.zona
                     merged[it.key] = (p_lst, prev[1] and filtru)
         return merged
+
+    def _crawl_step(self, c: dict) -> None:
+        """O pagină de rezultate pentru o sursă."""
+        s, st, parser, url = c["src"], self.stats.surse[c["label"]], c["parser"], c["url"]
+        if not url or c["page"] >= s.pagini:
+            c["done"] = True
+            return
+        c["page"] += 1
+        page = c["page"]
+        c["seen"].add(url)
+        try:
+            html = self.fetcher.get(url, s.nume, "lista")
+        except FetchError as e:
+            if page == 1:
+                st.eroare = e.motiv
+            elif "404" not in e.motiv:  # 404 după pagina 1 = am trecut de ultima pagină
+                st.avertismente.append(f"pagina {page}: {e.motiv}")
+            log.warning("%s (pagina %d): %s", c["label"], page, e)
+            c["done"] = True
+            return
+        res = parser.parse_list(html, url, "" if s.zona == "auto" else s.zona, page_no=page)
+        if page == 1:
+            st.strategie = res.strategie
+            st.avertismente.extend(res.avertismente)
+            if not res.items:
+                st.eroare = "0 anunțuri (pagină goală, blocată sau structură schimbată)"
+                self._save_debug(c["label"], html)
+        new = [i for i in res.items if i.key not in c["items"]]
+        if not new:
+            c["done"] = True  # ultima pagină (sau site-ul ignoră parametrul de pagină)
+            return
+        for i in new:
+            c["items"][i.key] = i
+        c["url"] = res.next_url if res.next_url not in c["seen"] else None
+        if not c["url"]:
+            c["done"] = True
 
     def _save_debug(self, label: str, html: str) -> None:
         if not (self.debug_dir and self.cfg.http.salveaza_html_debug):
@@ -259,6 +285,11 @@ class Runner:
     def fetch_details(self, cands: list[Candidate]) -> list[Candidate]:
         # Ordinea: scăderile de preț, apoi anunțurile cu zona garantată, apoi cele mai ieftine.
         cands.sort(key=lambda c: (c.kind == "nou", not c.lst.zona_confirmata, c.lst.pret or 10**6))
+        # Pe rând de pe fiecare site (storia, romimo, storia, romimo…), ca pauzele să se suprapună.
+        by_host: dict[str, list[Candidate]] = {}
+        for c in cands:
+            by_host.setdefault(_host(c.lst.url), []).append(c)
+        cands = [c for group in zip_longest(*by_host.values()) for c in group if c is not None]
         per_host: Counter = Counter()
         ready: list[Candidate] = []
         for c in cands:

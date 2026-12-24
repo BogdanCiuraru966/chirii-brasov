@@ -42,7 +42,7 @@ class HttpCfg:
     # deja publicate să vină toate din prima, nu pe bucăți în zilele următoare.
     max_detalii_prima_rulare: int = 300
     # Limita reală e timpul: după atâtea minute nu mai deschidem pagini noi și salvăm starea.
-    max_durata_minute: float = 80
+    max_durata_minute: float = 20
     respecta_robots: bool = True
     salveaza_html_debug: bool = True
     # Domenii cu protecție anti-bot: scriptul nu trimite nicio cerere spre ele,
