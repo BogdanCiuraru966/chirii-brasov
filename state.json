@@ -243,18 +243,118 @@
     [
      "2026-12-23",
      400
+    ],
+    [
+     "2026-12-24",
+     430
     ]
    ],
    "motiv": "zona",
-   "pret": 400,
+   "pret": 430,
    "pret_notificat": 430,
    "pret_respins": 400,
    "prima_data": "2026-12-21",
    "site": "rentola",
    "status": "respins",
-   "titlu": "- 7 % 2 camere apartament de 68m² 400 € Prețul anterior 430 €",
+   "titlu": "- 7 %",
    "ultima_data": "2026-12-24",
    "url": "https://rentola.ro/listings/apartament-cu-2-camere-de-inchiriat-p36888b",
+   "zona": "avantgarden"
+  },
+  "https://rentola.ro/listings/apartament-cu-2-camere-de-inchiriat-p657daf": {
+   "istoric_pret": [
+    [
+     "2026-12-24",
+     700
+    ]
+   ],
+   "motiv": "pret",
+   "pret": 700,
+   "pret_respins": 700,
+   "prima_data": "2026-12-24",
+   "site": "rentola",
+   "status": "respins",
+   "ultima_data": "2026-12-24",
+   "url": "https://rentola.ro/listings/apartament-cu-2-camere-de-inchiriat-p657daf",
+   "zona": "avantgarden"
+  },
+  "https://rentola.ro/listings/apartament-cu-2-camere-de-inchiriat-pdff439": {
+   "amprenta": {
+    "camere": "2-camere",
+    "etaj": null,
+    "pret": 480,
+    "suprafata": 55.0,
+    "tokens": [
+     "55m2",
+     "acest",
+     "anterior",
+     "apropiere",
+     "asezate",
+     "autobuz",
+     "avantgarden",
+     "bartolomeu",
+     "beneficiezi",
+     "carrefour",
+     "cartier",
+     "chiar",
+     "comerciale",
+     "complex",
+     "complexul",
+     "complexuri",
+     "comunitate",
+     "culoare",
+     "deschisi",
+     "graurului",
+     "imediata",
+     "imobile",
+     "inseamna",
+     "intr",
+     "langa",
+     "lungul",
+     "mall",
+     "modern",
+     "oameni",
+     "parc",
+     "pline",
+     "pretul",
+     "rezidential",
+     "simetric",
+     "situat",
+     "statia",
+     "strada",
+     "strazilor",
+     "viata"
+    ],
+    "zona": "avantgarden"
+   },
+   "detalii": {
+    "camere": "2-camere",
+    "comision": "da",
+    "descriere": "Apartamentul este situat in complexul rezidential Avantgarden 2, zona Bartolomeu. Intr-un bloc modern, pe strada Graurului nr 2, langa parc si statia de autobuz. \nIn acest cartier, imobile pline de culoare și simetric așezate de-a lungul străzilor din complex, înseamnă viață, comunitate si oameni deschiși. Beneficiezi de complexuri comerciale chiar in imediata apropiere: Mall La Strada, Carrefour, Penny, Lidl, farmacii si banci. În incinta cartierului ai acces facil către o arie largă de servicii: medic de familie, cabinet stomatologic, salon de coafură, agenție de turism sau cabinet psihologic, mijloace de transport in comun. Locurile de joaca, parcurile, zonele de recreere si spatiile verzi reprezinta 60% din suprafata complexului.\nProprietatea se inchiriaza complet mobilata si utilata conform pozelor si video aferente anuntului. Mobilierul si finisajele imobilului creeaza un mediu aerist si placut. Imobilul este ca comlet echipat cu lenjerii, tacamuri, vesela si tot ce este necesar pentru ca noii chiriasi sa se simta ca acasa.\nStructura este impartita dupa cum urmeaza:\n-baie\n-sufragerie\n-dormitor\n-dressing room\n-bucatarie\nDOTARILE PROPRIETATII:\n-bloc cu lift \n-masina de spalat rufe;\n-aragaz;\n-cuptor;\n-frgider\n-televizor;\n-complet mobilat;\n-complet utilat;\n-1 loc de parcare \n-1boxa\n-masina spalat vase\nASPECTE IMPORTANTE:\nPret: 480 euro/luna\nSe accepta persoane de alte nationalitati si 1 pisica\n1 garantie \nContract inregistrat la anaf\nComision standard.",
+    "etaj": null,
+    "parcare": "da",
+    "publicat": "2026-12-07",
+    "suprafata": 55.0,
+    "vanzator": "agentie",
+    "vanzator_incredere": "mare"
+   },
+   "istoric_pret": [
+    [
+     "2026-12-24",
+     480
+    ]
+   ],
+   "pret": 480,
+   "pret_notificat": 480,
+   "prima_data": "2026-12-24",
+   "publicat": "2026-12-07",
+   "scor": 68,
+   "site": "rentola",
+   "status": "trimis",
+   "titlu": "- 4 % 2 camere apartament de 55m² 480 € Prețul anterior 500 €",
+   "trimis_la": "2026-12-24",
+   "ultima_data": "2026-12-24",
+   "url": "https://rentola.ro/listings/apartament-cu-2-camere-de-inchiriat-pdff439",
    "zona": "avantgarden"
   },
   "https://rentola.ro/listings/apartament-cu-2-camere-l-parcare-subterana-l-noua-residence-2-p8dff7d": {
@@ -328,6 +428,24 @@
    "status": "respins",
    "ultima_data": "2026-12-24",
    "url": "https://rentola.ro/listings/apartament-cu-3-camere-in-schei-suprafata-utila-65mp-brasov-p65edb0",
+   "zona": "avantgarden"
+  },
+  "https://rentola.ro/listings/apartament-cu-4-camere-de-inchiriat-p72a018": {
+   "istoric_pret": [
+    [
+     "2026-12-24",
+     1400
+    ]
+   ],
+   "motiv": "pret",
+   "pret": 1400,
+   "pret_respins": 1400,
+   "prima_data": "2026-12-24",
+   "site": "rentola",
+   "status": "respins",
+   "titlu": "- 11 % 4 camere apartament de 211m² 1.250 € Prețul anterior 1.400 €",
+   "ultima_data": "2026-12-24",
+   "url": "https://rentola.ro/listings/apartament-cu-4-camere-de-inchiriat-p72a018",
    "zona": "avantgarden"
   },
   "https://rentola.ro/listings/apartament-cu-doua-camere-in-centrul-civic-brasov-p5b5657": {
@@ -4720,19 +4838,73 @@
    "zona": "tractorul"
   },
   "https://www.romimo.ro/anunturi/imobiliare/de-inchiriat/apartamente/apartamente-2-camere/anunt/apartament-2-camere-tip-studio-parcare-avantgarden-tractorul/h6h220d2heei7d1517801d8190d08he1.html": {
+   "amprenta": {
+    "camere": "2-camere",
+    "etaj": 5,
+    "pret": 499,
+    "suprafata": 45.0,
+    "tokens": [
+     "avantgarden",
+     "balcon",
+     "bine",
+     "compa",
+     "compact",
+     "complet",
+     "daca",
+     "dar",
+     "detalii",
+     "gandesti",
+     "iar",
+     "inclusa",
+     "intr",
+     "mobilat",
+     "muti",
+     "organizat",
+     "panoramica",
+     "parcare",
+     "parcarea",
+     "prezint",
+     "priveliste",
+     "proprietate",
+     "spatiu",
+     "suficient",
+     "suna",
+     "suprafata",
+     "tehnice",
+     "tip",
+     "tractorul",
+     "utila",
+     "utilat",
+     "viata"
+    ],
+    "zona": "tractorul"
+   },
+   "detalii": {
+    "camere": "2-camere",
+    "comision": "necunoscut",
+    "descriere": "Apartament 2 camere tip studio in Avantgarden Tractorul cu parcare inclusa Daca te gandesti sa te muti intr-un apartament compact, dar bine organizat, complet mobilat si utilat cu suficient spatiu pentru viata de zi cu zi, priveliste panoramica, iar Parcarea este inclusa, suna-ma sa ti-l prezint! Detalii tehnice: Tip proprietate: apartament 2 camere tip studio Suprafata utila: 45 mp + balcon Compartimentare: open space Etaj: 5 din 8 Orientare: Est Loc de parcare: inclus Debara Foarte incapatoare Pe Str. Ioan Popasu 15 este disponibil pentru inchiriere un astfel de apartament. Apartamentul are o suprafata utila de 45 mp completata de un balcon generos si beneficiaza de o compartimentare open space care pune accent pe senzatia de spatiu si functionalitate. Se inchiriaza complet mobilat si utilat astfel incat te poti muta fara batai de cap si fara investitii suplimentare in mobilier sau echipare. Un avantaj important este locul de parcare inclus. Zona Tractorul este una dintre zonele rezidentiale importante ale Brasovului potrivita pentru cei care isi doresc accesibilitate si un cadru urban in continua dezvoltare: Mall, scoli, Gradinite, parcuri, restaurante, servicii medicale, servicii beauty, statii bus etc; Potrivit pentru un cuplu sau o persoana care isi doreste un spatiu confortabil si usor de intretinut; Programeaza o vizionare Daca ai cautat un apartament 2 camere in Tractorul Brasov parcare inclusa, merita sa il vezi personal. Programeaza o vizionare si descopera daca acest apartament este spatiul pe care il cauti! Constantinescu Alexandra | Consultant imobiliar - Right Imobiliare 07 arata numarul ID anunț : 1796394772",
+    "etaj": 5,
+    "parcare": "da",
+    "publicat": null,
+    "suprafata": 45.0,
+    "vanzator": "agentie",
+    "vanzator_incredere": "mare"
+   },
    "istoric_pret": [
     [
      "2026-12-21",
      499
     ]
    ],
-   "motiv": "limita",
    "pret": 499,
+   "pret_notificat": 499,
    "prima_data": "2026-12-21",
+   "scor": 60,
    "site": "romimo",
-   "status": "in_asteptare",
+   "status": "trimis",
    "titlu": "Apartament 2 camere tip Studio | Parcare | Avantgarden Tractorul",
-   "ultima_data": "2026-12-23",
+   "trimis_la": "2026-12-24",
+   "ultima_data": "2026-12-24",
    "url": "https://www.romimo.ro/anunturi/imobiliare/de-inchiriat/apartamente/apartamente-2-camere/anunt/apartament-2-camere-tip-studio-parcare-avantgarden-tractorul/h6h220d2heei7d1517801d8190d08he1.html",
    "zona": "tractorul"
   },
@@ -4885,7 +5057,7 @@
    "status": "trimis",
    "titlu": "Apartament cu 2 camere de închiriat în Tractorul",
    "trimis_la": "2026-12-22",
-   "ultima_data": "2026-12-23",
+   "ultima_data": "2026-12-24",
    "url": "https://www.romimo.ro/anunturi/imobiliare/de-inchiriat/apartamente/apartamente-2-camere/anunt/apartament-cu-2-camere-de-inchiriat-in-tractorul/he3479ge118h775125ddg0h7d3h6553d.html",
    "zona": "tractorul"
   },
@@ -5529,7 +5701,7 @@
    "site": "romimo",
    "status": "respins",
    "titlu": "Inchiriez ap 2 camere langa Coresi, disponibil imediat",
-   "ultima_data": "2026-12-23",
+   "ultima_data": "2026-12-24",
    "url": "https://www.romimo.ro/anunturi/imobiliare/de-inchiriat/apartamente/apartamente-2-camere/anunt/inchiriez-ap-2-camere-langa-coresi-disponibil-imediat/d392g6ghigi07i83dfge737f69708050.html",
    "zona": "tractorul"
   },
